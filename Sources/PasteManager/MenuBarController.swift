@@ -5,12 +5,13 @@ import PasteManagerCore
 @MainActor
 final class MenuBarController: NSObject, NSMenuDelegate {
     private let appState: AppState
+    private let settingsWindow: SettingsWindowController
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let menu = NSMenu()
-    private lazy var settingsWindow = SettingsWindowController(appState: appState)
 
-    init(appState: AppState) {
+    init(appState: AppState, settingsWindow: SettingsWindowController) {
         self.appState = appState
+        self.settingsWindow = settingsWindow
         super.init()
         statusItem.button?.image = NSImage(
             systemSymbolName: "doc.on.clipboard",
@@ -38,9 +39,10 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     }
 
     @objc private func toggleRecording() {
-        if appState.settings.recordingState == .notStarted {
+        switch PauseAction.resolved(recordingState: appState.settings.recordingState) {
+        case .showOnboarding:
             appState.showPanel()
-        } else {
+        case .toggle:
             appState.toggleRecording()
         }
     }

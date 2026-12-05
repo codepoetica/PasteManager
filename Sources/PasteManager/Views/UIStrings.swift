@@ -8,6 +8,12 @@ public enum UIStrings {
     public static let settings = "设置…"
     public static let clearHistory = "清空历史…"
     public static let quit = "退出 PasteManager"
+    public static let aboutMenu = "关于 PasteManager"
+    public static let editMenu = "编辑"
+    public static let cut = "剪切"
+    public static let copyMenu = "拷贝"
+    public static let pasteMenu = "粘贴"
+    public static let selectAll = "全选"
 
     public static let onboardingTitle = "欢迎使用 PasteManager"
     public static let onboardingBody = "仅在点击“开始记录”后读取新复制的内容。历史仅保存在本机，不会上传。"
