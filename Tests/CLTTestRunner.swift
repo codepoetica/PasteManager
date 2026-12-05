@@ -60,7 +60,15 @@ struct CLTTestRunner {
             ("ClipboardMonitorTests.testDelayedProgrammaticConsumptionCannotRewindNewerBaseline", { ClipboardMonitorTests().testDelayedProgrammaticConsumptionCannotRewindNewerBaseline() }),
             ("HistoryRepositoryMaintenanceTests.testFailedImageInsertRemovesNewUnreferencedFile", { try HistoryRepositoryMaintenanceTests().testFailedImageInsertRemovesNewUnreferencedFile() }),
             ("HistoryRepositoryMaintenanceTests.testLockedDatabaseClearRestoresStagedImageFiles", { try HistoryRepositoryMaintenanceTests().testLockedDatabaseClearRestoresStagedImageFiles() }),
-            ("AppStateLogicTests.testEntryActionsUseExplicitIDRatherThanCurrentSelection", { AppStateLogicTests().testEntryActionsUseExplicitIDRatherThanCurrentSelection() })
+            ("AppStateLogicTests.testEntryActionsUseExplicitIDRatherThanCurrentSelection", { AppStateLogicTests().testEntryActionsUseExplicitIDRatherThanCurrentSelection() }),
+            ("EntryDisplayTests.testBadgeDerivesRichTextFromRTFData", { EntryDisplayTests().testBadgeDerivesRichTextFromRTFData() }),
+            ("EntryDisplayTests.testBadgeIsPlainForTextWithoutRTF", { EntryDisplayTests().testBadgeIsPlainForTextWithoutRTF() }),
+            ("EntryDisplayTests.testBadgeIsImageForImageKind", { EntryDisplayTests().testBadgeIsImageForImageKind() }),
+            ("EntryDisplayTests.testSummaryFlattensNewlinesForText", { EntryDisplayTests().testSummaryFlattensNewlinesForText() }),
+            ("EntryDisplayTests.testSummaryIsNilForImageKind", { EntryDisplayTests().testSummaryIsNilForImageKind() }),
+            ("ClipboardSectionsTests.testSplitsPinnedTodayEarlier", { ClipboardSectionsTests().testSplitsPinnedTodayEarlier() }),
+            ("ClipboardSectionsTests.testPinnedEntryFromYesterdayStaysPinned", { ClipboardSectionsTests().testPinnedEntryFromYesterdayStaysPinned() }),
+            ("PauseActionTests.testPauseActionShowsOnboardingOnlyWhenNotStarted", { PauseActionTests().testPauseActionShowsOnboardingOnlyWhenNotStarted() })
         ]
 
         let arguments = Array(CommandLine.arguments.dropFirst())
