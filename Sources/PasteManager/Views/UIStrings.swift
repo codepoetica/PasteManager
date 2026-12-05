@@ -14,6 +14,10 @@ public enum UIStrings {
     public static let copyMenu = "拷贝"
     public static let pasteMenu = "粘贴"
     public static let selectAll = "全选"
+    public static let pinnedSection = "置顶"
+    public static let todaySection = "今天"
+    public static let earlierSection = "更早"
+    public static let badgeRTF = "RTF"
 
     public static let onboardingTitle = "欢迎使用 PasteManager"
     public static let onboardingBody = "仅在点击“开始记录”后读取新复制的内容。历史仅保存在本机，不会上传。"

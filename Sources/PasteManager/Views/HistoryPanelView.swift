@@ -7,61 +7,14 @@ struct HistoryPanelView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                TextField(UIStrings.searchPlaceholder, text: appState.queryBinding)
-                    .textFieldStyle(.roundedBorder)
-                    .focused($searchFocused)
-                Picker("", selection: appState.filterBinding) {
-                    Text(UIStrings.all).tag(EntryKind?.none)
-                    Text(UIStrings.text).tag(EntryKind?.some(.text))
-                    Text(UIStrings.image).tag(EntryKind?.some(.image))
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 210)
-            }
-            .padding(12)
-
+            searchHeader
             Divider()
-            HStack(spacing: 0) {
-                List(selection: appState.selectionBinding) {
-                    ForEach(appState.entries) { entry in
-                        EntryRowView(entry: entry)
-                            .tag(entry.id)
-                            .onTapGesture(count: 1) {
-                                searchFocused = false
-                                appState.endTextEditing()
-                                appState.selectionBinding.wrappedValue = entry.id
-                            }
-                            .onTapGesture(count: 2) { appState.perform(entry, mode: .paste) }
-                            .contextMenu {
-                                Button(entry.isPinned ? UIStrings.unpin : UIStrings.pin) { appState.togglePin(id: entry.id) }
-                                Button(UIStrings.delete) { appState.delete(id: entry.id) }
-                            }
-                    }
-                }
-                .frame(width: 380)
-                .overlay {
-                    if appState.entries.isEmpty {
-                        Text(UIStrings.emptyHistory).foregroundStyle(.secondary)
-                    }
-                }
-                Divider()
-                EntryPreviewView(appState: appState, entry: appState.selectedEntry)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
+            listSection
             Divider()
-            HStack {
-                Text("↑↓ 选择  ⏎ 粘贴  ⌘⏎ 复制  ⌘P 置顶  Esc 关闭")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if let notice = appState.notice {
-                    Text(notice).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                }
-            }
-            .padding(10)
+            previewBar
+            footer
         }
-        .frame(width: 900, height: 520)
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .all)
         .onAppear {
             appState.refresh()
             searchFocused = true
@@ -72,6 +25,97 @@ struct HistoryPanelView: View {
         } message: {
             Text(UIStrings.clearMessage)
         }
+    }
+
+    private var searchHeader: some View {
+        HStack(spacing: PM.padM) {
+            HStack(spacing: 7) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                TextField(UIStrings.searchPlaceholder, text: appState.queryBinding)
+                    .textFieldStyle(.plain)
+                    .focused($searchFocused)
+            }
+            .padding(.horizontal, 11)
+            .padding(.vertical, 7)
+            .pmCard(cornerRadius: 9)
+
+            Picker("", selection: appState.filterBinding) {
+                Text(UIStrings.all).tag(EntryKind?.none)
+                Text(UIStrings.text).tag(EntryKind?.some(.text))
+                Text(UIStrings.image).tag(EntryKind?.some(.image))
+            }
+            .pickerStyle(.segmented)
+            .frame(width: 180)
+            .labelsHidden()
+        }
+        .padding(PM.padM)
+    }
+
+    private var listSection: some View {
+        let sections = ClipboardSections.split(appState.entries, now: Date())
+        return List(selection: appState.selectionBinding) {
+            if !sections.pinned.isEmpty {
+                Section(UIStrings.pinnedSection) {
+                    ForEach(sections.pinned) { entryRow($0) }
+                }
+            }
+            if !sections.today.isEmpty {
+                Section(UIStrings.todaySection) {
+                    ForEach(sections.today) { entryRow($0) }
+                }
+            }
+            if !sections.earlier.isEmpty {
+                Section(UIStrings.earlierSection) {
+                    ForEach(sections.earlier) { entryRow($0) }
+                }
+            }
+        }
+        .listStyle(.inset)
+        .overlay {
+            if appState.entries.isEmpty {
+                VStack(spacing: PM.padS) {
+                    Image(systemName: "doc.on.clipboard")
+                        .font(.system(size: 36))
+                        .foregroundStyle(.tertiary)
+                    Text(UIStrings.emptyHistory)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var previewBar: some View {
+        EntryPreviewView(appState: appState, entry: appState.selectedEntry)
+            .frame(height: PM.previewBarHeight)
+    }
+
+    private var footer: some View {
+        HStack {
+            Text("↑↓ 选择  ⏎ 粘贴  ⌘⏎ 复制  ⌘P 置顶  Esc 关闭")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Spacer()
+            if let notice = appState.notice {
+                Text(notice).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .padding(PM.padM)
+    }
+
+    private func entryRow(_ entry: ClipboardEntry) -> some View {
+        EntryRowView(appState: appState, entry: entry)
+            .tag(entry.id)
+            .onTapGesture(count: 1) {
+                searchFocused = false
+                appState.endTextEditing()
+                appState.selectionBinding.wrappedValue = entry.id
+            }
+            .onTapGesture(count: 2) { appState.perform(entry, mode: .paste) }
+            .contextMenu {
+                Button(entry.isPinned ? UIStrings.unpin : UIStrings.pin) { appState.togglePin(id: entry.id) }
+                Button(UIStrings.delete) { appState.delete(id: entry.id) }
+            }
     }
 }
 

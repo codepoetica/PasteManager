@@ -20,7 +20,7 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
     init(appState: AppState) {
         self.appState = appState
         self.panel = FloatingHistoryPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 900, height: 520),
+            contentRect: NSRect(x: 0, y: 0, width: 560, height: 640),
             styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -29,6 +29,7 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
         panel.title = UIStrings.appName
         panel.titleVisibility = .hidden
         panel.titlebarAppearsTransparent = true
+        panel.minSize = NSSize(width: 480, height: 520)
         panel.level = .floating
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.isReleasedWhenClosed = false
@@ -45,7 +46,7 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
     func show() {
         appState.capturePreviousApplication()
         appState.refresh()
-        let size = appState.showOnboarding ? NSSize(width: 560, height: 390) : NSSize(width: 900, height: 520)
+        let size = appState.showOnboarding ? NSSize(width: 560, height: 480) : NSSize(width: 560, height: 640)
         panel.setContentSize(size)
         if let screen = NSScreen.main ?? NSScreen.screens.first {
             let frame = screen.visibleFrame

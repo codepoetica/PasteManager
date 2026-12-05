@@ -1,5 +1,4 @@
 import AppKit
-import ImageIO
 import SwiftUI
 import PasteManagerCore
 
@@ -10,12 +9,16 @@ struct EntryPreviewView: View {
     @State private var failed = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: PM.padS) {
             if let entry {
-                HStack {
-                    Label(entry.source?.name ?? UIStrings.unknownSource, systemImage: "app")
-                    Spacer()
+                HStack(spacing: 6) {
+                    Image(nsImage: SourceAppIconCache.shared.icon(for: entry.source))
+                        .resizable()
+                        .frame(width: 16, height: 16)
+                    Text(entry.source?.name ?? UIStrings.unknownSource)
+                    Text("·")
                     Text(DateFormatter.localizedString(from: entry.lastUsedAt, dateStyle: .short, timeStyle: .medium))
+                    Spacer()
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -27,23 +30,29 @@ struct EntryPreviewView: View {
                             .textSelection(.enabled)
                     }
                 } else {
-                    if let thumbnail {
-                        Image(nsImage: thumbnail)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else {
-                        VStack {
-                            ProgressView()
-                            if failed { Text(UIStrings.missingImage).foregroundStyle(.secondary) }
+                    HStack(alignment: .center, spacing: PM.padM) {
+                        if let thumbnail {
+                            Image(nsImage: thumbnail)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(maxHeight: PM.previewBarHeight - 44)
+                        } else {
+                            VStack(spacing: PM.padS) {
+                                ProgressView()
+                                if failed {
+                                    Text(UIStrings.missingImage)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        Spacer()
+                        Text("尺寸：\(entry.imageWidth ?? 0) × \(entry.imageHeight ?? 0) · \(ByteCountFormatter.string(fromByteCount: entry.imageByteSize, countStyle: .file))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
-                    Text("尺寸：\(entry.imageWidth ?? 0) × \(entry.imageHeight ?? 0) · \(ByteCountFormatter.string(fromByteCount: entry.imageByteSize, countStyle: .file))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    .frame(maxHeight: .infinity)
                 }
-                Spacer(minLength: 0)
             } else {
                 Spacer()
                 Text(UIStrings.noSelection)
@@ -52,7 +61,8 @@ struct EntryPreviewView: View {
                 Spacer()
             }
         }
-        .padding(16)
+        .padding(PM.padM)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .task(id: entry?.id) {
             thumbnail = nil
             failed = false
@@ -60,22 +70,11 @@ struct EntryPreviewView: View {
             let state = appState
             let image = await Task.detached(priority: .userInitiated) { () -> NSImage? in
                 guard let data = try? state.imageData(for: entry) else { return nil }
-                return EntryPreviewView.makeThumbnail(data: data)
+                return Thumbnail.make(data: data, maxPixelSize: 800)
             }.value
             guard !Task.isCancelled else { return }
             thumbnail = image
             failed = image == nil
         }
-    }
-
-    private nonisolated static func makeThumbnail(data: Data) -> NSImage? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: 800
-        ]
-        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
-        return NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
     }
 }
