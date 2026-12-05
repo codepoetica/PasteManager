@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+dist/
+.superpowers/
+*.log
+*.crash
+*.ips
+*.xcresult/
+/test-artifacts/

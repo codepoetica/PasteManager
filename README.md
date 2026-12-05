@@ -1,0 +1,93 @@
+# PasteManager
+
+PasteManager is a local-first macOS clipboard-history menu-bar application. It records new text, RTF, and image copies; provides literal search and previews; and can paste a selected entry into the previously active application.
+
+**Author:** Hexdrift  
+**License:** MIT — see `LICENSE`.
+
+PasteManager is personally maintained. Bug reports and focused suggestions are welcome; there is no support SLA or formal community governance.
+
+## Build from source
+
+Run from the project root. Requirements: macOS 13+, Apple Swift 5.8, and Command Line Tools. No third-party dependencies or full Xcode installation are required for the CLT build path.
+
+```bash
+bash Scripts/run_tests.sh
+bash Scripts/build_app.sh
+codesign --verify --deep --strict --verbose=2 dist/PasteManager.app
+open dist/PasteManager.app
+```
+
+To run the full local checks and produce a versioned, architecture-specific zip with a SHA-256 checksum:
+
+```bash
+bash Scripts/package_release.sh
+```
+
+The archive is written under `dist/`; packaging never pushes or publishes it.
+
+The current build is an **x86_64, ad hoc-signed** app. It is not notarized. Apple Silicon and Universal Binary builds have not been verified.
+
+## Distribution and installation
+
+A published v0.1.0 archive, when available, contains the same x86_64 ad hoc-signed app and a SHA-256 checksum. It is not Developer ID signed or notarized; review the source and build it yourself if you require a fully controlled trust path. Do not disable macOS security controls globally to install it.
+
+To install a locally verified build, copy `dist/PasteManager.app` to `/Applications/PasteManager.app`. Repository preparation and application updates do not modify an already installed copy automatically.
+
+`Package.swift` is also provided for full-Xcode/SwiftPM environments. The selected CLT installation cannot run `swift test` because SwiftPM cannot locate `MacOSX.platform`/XCTest. `Scripts/run_tests.sh` therefore compiles the same XCTest-style test files with a small local XCTest-compatible assertion shim and an explicit test registry (`Tests/CLTTestRunner.swift`). New tests must be registered there. Full Apple XCTest/SwiftPM execution remains unverified on this machine. See [SwiftPM issue #7480](https://github.com/swiftlang/swift-package-manager/issues/7480).
+
+## First launch and permissions
+
+1. Launch the app. It appears in the menu bar without a Dock icon.
+2. Read the onboarding privacy notice and click **开始记录**. Existing clipboard content is not imported.
+3. Optionally enable login launch. It is off by default and never overrides paused state.
+4. Automatic paste requires Accessibility permission. Without it, recording, search, preview, copy-only, and deletion still work. Use the settings buttons to request permission or open System Settings.
+
+## Controls
+
+- Global invocation: `Option + Shift + V` by default; customizable in Settings.
+- Up/Down: select an entry.
+- Return: copy, restore the previous app, and send one `Command + V`.
+- `Command + Return`: copy only.
+- Delete: delete the selected entry when not editing the search field.
+- `Command + P`: toggle pinned.
+- Escape, clicking outside, or the global hotkey: close the panel.
+- Mouse single-click selects; double-click pastes.
+- Pause/resume, settings, clear history, and quit are available from the menu bar.
+
+Closing the panel or Settings does not quit recording. Use **退出 PasteManager** to quit.
+
+## Data, retention, and privacy
+
+- Data directory: `~/Library/Application Support/PasteManager`.
+- SQLite stores text/RTF and metadata; original images are separate content-addressed files.
+- Defaults: 30 days, 1000 unpinned entries, and 500 MB of unpinned image data.
+- Pinned entries are exempt from automatic pruning. Clear History deletes all application history, including pinned entries, after confirmation; it does not alter the current system clipboard.
+- Plain text and RTF are each limited to 10 MB per entry; images are limited to 100 MB.
+- Common password managers are excluded by editable Bundle ID rules. Concealed, transient, and auto-generated pasteboard markers are independently rejected.
+- Source attribution is best effort and unknown sources are allowed. It is not a guaranteed security boundary.
+- There is no application-level database encryption. Use macOS account isolation and FileVault.
+- Deletion is ordinary filesystem deletion, not guaranteed physical secure erasure.
+- History is excluded from system backup. No import/export or recovery is provided.
+- Logs do not intentionally include clipboard bodies, RTF, images, search terms, or content hashes.
+- No accounts, cloud sync, network service, analytics, or automatic updates.
+
+## Monitoring limitations
+
+The app polls `NSPasteboard.changeCount` every 300 ms. Intermediate copies between polls can be missed. Launch, start, resume, and Clear History establish a fresh baseline and never backfill the existing clipboard. Pause persists across relaunch.
+
+When one pasteboard item contains both actual image bytes and text, PasteManager preserves the image as the single history entry. Otherwise it preserves text/RTF.
+
+## Architecture and verification
+
+- `PasteManagerCore`: models, validation, settings, SQLite, retention, monitor state, and paste coordination.
+- `PasteManager`: AppKit/SwiftUI adapters, menu bar, panel, hotkey, login item, permissions, and Chinese UI.
+- `docs/paste-manager-spec.md`: confirmed behavior and non-goals.
+- `docs/superpowers/plans/2026-12-05-paste-manager.md`: implementation plan.
+- `docs/manual-verification.md`: manual checklist.
+- `docs/verification-results.md`: actual results and remaining NOT VERIFIED items.
+- `CHANGELOG.md`: release history and known limitations.
+- `SECURITY.md`: private, clipboard-safe vulnerability reporting.
+- `LICENSE`: MIT license and Hexdrift copyright.
+
+Performance targets are below 100 ms search response and below 1% average idle polling CPU at the default scale. Compilation alone does not prove these targets or any real UI/system integration.

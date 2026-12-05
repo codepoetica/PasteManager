@@ -1,0 +1,92 @@
+# PasteManager Verification Results
+
+Date: 2026-12-05  
+Target: macOS 13.7.8, Intel x86_64, Swift 5.8.1, macOS 13.3 SDK
+
+## Automated — PASS
+
+Command:
+
+```bash
+bash Scripts/run_tests.sh
+```
+
+Observed result: **54 tests executed, 0 failures**.
+
+Coverage includes normalization, exact content preservation, size limits, settings/Codable validation, SQLite restart persistence, text/RTF merging (including RTF-first/plain-second), image deduplication, literal search and filters, stable ordering, all retention rules, pinned exceptions, clear/delete/reconciliation, no-backfill monitoring (including stale delayed paste counts), source exclusion logic, first-run consent/delete/entry-target interaction policies, image insert/locked-database rollback, and one-attempt main-actor paste coordination.
+
+The CLT runner executes test sources explicitly registered in `Tests/CLTTestRunner.swift` through a local XCTest-compatible assertion shim. Full Apple XCTest via `swift test` is **NOT VERIFIED** because the selected Command Line Tools do not provide the MacOSX.platform/XCTest layout required by SwiftPM.
+
+## Release bundle — PASS
+
+Commands:
+
+```bash
+bash Scripts/build_app.sh
+codesign --verify --deep --strict --verbose=2 dist/PasteManager.app
+plutil -lint dist/PasteManager.app/Contents/Info.plist
+```
+
+Observed results:
+
+- Release binary and `dist/PasteManager.app` built successfully.
+- `valid on disk` and `satisfies its Designated Requirement`.
+- `Contents/Info.plist: OK`.
+- Signature is ad hoc. Notarization and Apple Silicon/Universal Binary are **NOT VERIFIED**.
+
+## Real application checks — PASS
+
+The following used only synthetic content:
+
+- **Lifecycle:** the initial custom entry-point implementation produced a running process with zero windows. After explicitly calling `NSApplication.finishLaunching()`, the same launch check produced one onboarding window.
+- **Agent mode:** System Events reported `background only = true`; the app runs without a normal Dock presence.
+- **Onboarding and history UI:** onboarding, search/list/preview layout, and Chinese controls rendered correctly.
+- **Real text capture:** a synthetic string with two leading spaces, CRLF, two trailing spaces, and two lines was recorded. SQLite `hex(plain_text)` confirmed exact bytes: `2020...0D0A...2020`.
+- **Global hotkey:** real Option+Shift+V opened the history panel after relaunch; toggling closed it.
+- **Search:** entering `Alpha` retained the matching row; `AlphaZZZ` produced zero rows.
+- **Copy-only:** Command+Return copied the exact synthetic text, displayed 已复制到系统剪贴板, retained one deduplicated row, and incremented use count from 1 to 2 without a duplicate capture.
+- **Pin:** Command+P persisted `is_pinned = 1`.
+- **Image capture:** a generated valid 1×1 PNG was stored as 68 bytes with 1×1 metadata. The Image filter selected it.
+- **Image preview:** the original asynchronous implementation remained on a spinner. The independent ImageIO algorithm generated a 1×1 thumbnail successfully. Replacing the view lifecycle with `.task(id:)` and detached loading produced a rendered image in the real panel.
+- **Single deletion:** Forward Delete removed the image row and its original file; the remaining synthetic text was also deleted after verification. Final synthetic history count: 0.
+- **Search editing:** a real UI check found Backspace being swallowed in an NSTextField search session. The responder check was corrected and subsequent Backspace events edited the field rather than deleting history.
+
+## Independent review fix pass — VERIFIED
+
+A fresh whole-project reviewer found one Critical and six Important issues. One fix pass produced these results:
+
+1. **First-run consent bypass:** Settings toggles now pass through `InteractionPolicy`; `.notStarted` cannot transition to recording outside onboarding. Regression: `testRecordingToggleCannotBypassOnboardingConsent`.
+2. **Forward Delete while editing:** both delete key paths use the text-editing policy. Real UI also confirmed that Forward Delete in a focused search leaves history unchanged; keyboard navigation then permits intentional row deletion. Mouse/context-menu behavior is not claimed as manually verified.
+3. **RTF erasure:** a plain-only duplicate now preserves the last non-nil RTF blob. Regression: `testPlainOnlyDuplicatePreservesLatestRTFRepresentation` failed before and passes after the fix.
+4. **AppKit paste isolation:** paste protocol, controller, adapter, application state, and UI controllers are main-actor isolated. Paste tests and clean compilation passed.
+5. **Stale baseline rewind:** programmatic change consumption is monotonic. Regression: `testDelayedProgrammaticConsumptionCannotRewindNewerBaseline`.
+6. **Image/SQLite consistency:** destructive operations stage same-directory renames and restore on database failure; failed new inserts remove unreferenced files; reconciliation handles staged files. Trigger-based insert failure and real locked-database tests both failed before and pass after the fix.
+7. **Wrong context-menu target:** actions now resolve an explicit entry ID independently of current selection. Regression: `testEntryActionsUseExplicitIDRatherThanCurrentSelection`. The actual context menu could not be opened through UI automation and remains manually NOT VERIFIED.
+
+Final result after the pass: **54/54 tests, Release build, ad hoc signature, and plist validation all passed**. No second reviewer pass was used.
+
+Deferred Minor findings: embedded-NUL text truncation, missing detailed Accessibility rationale on onboarding, and `NSScreen.main` active-screen limitations. These are documented in the execution ledger and not claimed as fixed.
+
+## Manual checks — NOT VERIFIED
+
+
+
+These were not executed successfully and must not be inferred from compilation or unit tests:
+
+- Automatic Return paste into another application, exact one-event delivery, and denied/revoked Accessibility behavior. A controlled TextEdit target could not be established through the attempted UI automation.
+- Real RTF capture and styled RTF paste.
+- Custom hotkey recording/reset UI and registration-conflict presentation; the default global hotkey itself passed.
+- Pause/resume through the real menu, pause across relaunch, and no-backfill through that UI path. The status menu was not located by the attempted accessibility automation; core no-backfill tests passed.
+- Real excluded-application copies and concealed/transient marked pasteboard items.
+- Clear History confirmation through the UI and preservation of the current system clipboard. Repository clear-all tests passed; synthetic rows were cleaned with single deletion instead.
+- Settings controls, editable exclusions, permission buttons, and login launch; an actual login was not performed.
+- Missing-image visual fallback and multi-screen/full-screen panel behavior.
+
+## Performance observations
+
+- Two `top` samples one second apart while recording and idle both reported **0.0% CPU** and approximately **18 MB resident memory** for PasteManager. This is a short observation, not a sustained average-CPU certification.
+- Search at 1000 entries, scrolling at default scale, and the full 1000-entry/500 MB image performance targets are **NOT VERIFIED**.
+
+## Environment/process note
+
+TextEdit was launched during the unsuccessful paste-target automation. No controlled TextEdit document or PasteManager test history remained at the end of verification.
