@@ -24,6 +24,9 @@ jobs:
       - name: Run Apple XCTest suite
         run: swift test
 
+      - name: Check CLT test registration
+        run: bash Scripts/check_test_registration.sh
+
       - name: Run CLT compatibility suite
         run: bash Scripts/run_tests.sh
 
