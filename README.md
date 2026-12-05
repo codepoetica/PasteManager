@@ -1,5 +1,7 @@
 # PasteManager
 
+English | [简体中文](README.zh-CN.md)
+
 PasteManager is a local-first macOS clipboard-history menu-bar application. It records new text, RTF, and image copies; provides literal search and previews; and can paste a selected entry into the previously active application.
 
 **Author:** Hexdrift  
@@ -82,6 +84,7 @@ When one pasteboard item contains both actual image bytes and text, PasteManager
 
 - `PasteManagerCore`: models, validation, settings, SQLite, retention, monitor state, and paste coordination.
 - `PasteManager`: AppKit/SwiftUI adapters, menu bar, panel, hotkey, login item, permissions, and Chinese UI.
+- `README.zh-CN.md`: Simplified Chinese translation of this README (may lag behind the English version).
 - `docs/paste-manager-spec.md`: confirmed behavior and non-goals.
 - `docs/superpowers/plans/2026-12-05-paste-manager.md`: implementation plan.
 - `docs/manual-verification.md`: manual checklist.

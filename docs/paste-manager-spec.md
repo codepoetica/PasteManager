@@ -50,7 +50,7 @@ The deliverable is source code, automated tests, a build script, a locally runna
 - Programmatic clipboard writes are consumed internally so they do not increment use counts a second time.
 - If focus restoration or paste fails, keep the content copied, show the history panel again with a clear error, and do not retry `Command + V` automatically.
 - Rich text preview displays plain text, while paste preserves RTF. Image preview uses bounded thumbnails and displays available dimensions.
-- The first-version interface is Simplified Chinese. Code, log identifiers, and development documentation use English. Centralize UI strings.
+- The first-version interface is Simplified Chinese. Code, log identifiers, and development documentation use English, with the README maintained as English-canonical plus a Simplified Chinese translation (`README.zh-CN.md`). Centralize UI strings.
 
 ## 5. Supported Content and Capture Limits
 

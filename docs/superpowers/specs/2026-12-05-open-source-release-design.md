@@ -52,4 +52,4 @@ MIT was selected over Apache-2.0 for maximum simplicity and over GPLv3 to avoid 
 - Initial version: `v0.1.0`.
 - Keep the existing source layout and both test paths.
 - Use a single macOS CI workflow; publishing remains manual.
-- The README remains English for development consistency, while the application UI remains Simplified Chinese.
+- The README is English-canonical for development consistency, with a Simplified Chinese translation at `README.zh-CN.md`; the application UI remains Simplified Chinese.
