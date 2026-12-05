@@ -15,7 +15,20 @@ Observed result: **54 tests executed, 0 failures**.
 
 Coverage includes normalization, exact content preservation, size limits, settings/Codable validation, SQLite restart persistence, text/RTF merging (including RTF-first/plain-second), image deduplication, literal search and filters, stable ordering, all retention rules, pinned exceptions, clear/delete/reconciliation, no-backfill monitoring (including stale delayed paste counts), source exclusion logic, first-run consent/delete/entry-target interaction policies, image insert/locked-database rollback, and one-attempt main-actor paste coordination.
 
-The CLT runner executes test sources explicitly registered in `Tests/CLTTestRunner.swift` through a local XCTest-compatible assertion shim. Full Apple XCTest via `swift test` is **NOT VERIFIED** because the selected Command Line Tools do not provide the MacOSX.platform/XCTest layout required by SwiftPM.
+The CLT runner executes test sources explicitly registered in `Tests/CLTTestRunner.swift` through a local XCTest-compatible assertion shim. Full Apple XCTest via `swift test` remains unavailable in the local CLT-only environment; it is now verified in CI — see the CI section below.
+
+## CI — PASS
+
+GitHub Actions workflow `.github/workflows/ci.yml`, run [47548649572](https://github.com/codepoetica/PasteManager/actions/runs/47548649572), commit `9ad1a99`, runner `macos-15` (arm64), started 2026-12-05T17:34:41Z, conclusion **success**:
+
+- `swift test`: passed. This is the first successful full Apple XCTest/SwiftPM execution for this repository.
+- `Scripts/check_test_registration.sh`: passed — 54 tests registered, no drift between test sources and the CLT registry.
+- `Scripts/run_tests.sh`: passed — 54 tests executed, 0 failures.
+- `Scripts/build_app.sh`, `codesign --verify --deep --strict`, and `plutil -lint` on the Release bundle: passed on arm64.
+
+Apple Silicon (arm64) **compilation** is thereby verified; Apple Silicon runtime behavior, Universal Binary builds, and notarization remain **NOT VERIFIED**.
+
+Two earlier runs (on `5f9bafc` and `9c3504b`) were cancelled by GitHub before any step executed because the workflow referenced the retired `macos-14` runner image; moving to `macos-15` fixed it.
 
 ## Release bundle — PASS
 
@@ -32,7 +45,7 @@ Observed results:
 - Release binary and `dist/PasteManager.app` built successfully.
 - `valid on disk` and `satisfies its Designated Requirement`.
 - `Contents/Info.plist: OK`.
-- Signature is ad hoc. Notarization and Apple Silicon/Universal Binary are **NOT VERIFIED**.
+- Signature is ad hoc. Notarization and Universal Binary are **NOT VERIFIED** locally. Apple Silicon compilation is verified in CI (see CI section); Apple Silicon runtime behavior is not.
 
 ## Real application checks — PASS
 
