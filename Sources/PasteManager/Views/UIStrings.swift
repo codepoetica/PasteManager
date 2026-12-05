@@ -24,7 +24,9 @@ public enum UIStrings {
     public static let onboardingPrivacy = "默认排除常见密码管理器和带敏感标记的内容。历史数据库不做独立加密，也不进入系统备份。"
     public static let startRecording = "开始记录"
     public static let launchAtLogin = "登录时启动"
-    public static let later = "稍后设置"
+    public static let onboardingPrivacyCardTitle = "隐私承诺"
+    public static let onboardingPrivacyLines = "所有数据只保存在这台 Mac 上；无网络、无账号、无统计；密码管理器内容默认不记录。"
+    public static let onboardingLoginHint = "可选：稍后在设置里开启登录自启动"
 
     public static let searchPlaceholder = "搜索剪贴板历史"
     public static let all = "全部"
@@ -78,6 +80,4 @@ public enum UIStrings {
     public static let openAccessibility = "打开辅助功能设置"
     public static let privacySection = "数据与隐私"
     public static let privacyDetails = "数据仅存于当前用户的 Application Support。无独立数据库加密；建议启用 FileVault。删除为普通文件删除，历史不进入系统备份。"
-    public static let daysUnit = "天"
-    public static let entriesUnit = "条"
 }
