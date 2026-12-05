@@ -27,103 +27,198 @@ struct SettingsView: View {
     @State private var newBundleID = ""
 
     var body: some View {
-        Form {
-            Section(UIStrings.recordingSection) {
-                Toggle(UIStrings.recordingStatus, isOn: Binding(
-                    get: { appState.isRecording },
-                    set: { _ in appState.toggleRecording() }
-                ))
-                Toggle(UIStrings.launchAtLogin, isOn: Binding(
-                    get: { appState.settings.launchAtLogin },
-                    set: { appState.setLaunchAtLogin($0) }
-                ))
-            }
-
-            Section(UIStrings.hotKeySection) {
-                HStack {
-                    Text(UIStrings.hotKeyLabel)
-                    Spacer()
-                    Text(displayName(appState.settings.hotKeyChord)).font(.system(.body, design: .monospaced))
-                    Button(UIStrings.recordHotKey) { isRecordingHotKey = true }
-                    Button(UIStrings.resetHotKey) { _ = appState.resetHotKey() }
-                }
-                if isRecordingHotKey {
-                    Text(UIStrings.recordingHotKey).foregroundStyle(.secondary)
-                    HotKeyRecorderRepresentable(
-                        onRecord: { chord in
-                            if appState.updateHotKey(chord) { isRecordingHotKey = false }
-                        },
-                        onInvalid: { appState.notice = UIStrings.invalidHotKey },
-                        onCancel: { isRecordingHotKey = false }
-                    )
-                    .frame(width: 1, height: 1)
-                }
-            }
-
-            Section(UIStrings.retentionSection) {
-                Picker(UIStrings.retentionDays, selection: Binding(
-                    get: { appState.settings.retention.ageDays },
-                    set: { appState.updateRetention(ageDays: $0, maximumEntries: appState.settings.retention.maximumEntries, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
-                )) {
-                    ForEach(RetentionSettings.ageChoices, id: \.self) { Text("\($0) \("天")").tag($0) }
-                }
-                Picker(UIStrings.retentionCount, selection: Binding(
-                    get: { appState.settings.retention.maximumEntries },
-                    set: { appState.updateRetention(ageDays: appState.settings.retention.ageDays, maximumEntries: $0, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
-                )) {
-                    ForEach(RetentionSettings.entryCountChoices, id: \.self) { Text("\($0) \("条")").tag($0) }
-                }
-                Picker(UIStrings.retentionImageBytes, selection: Binding(
-                    get: { appState.settings.retention.maximumImageBytes },
-                    set: { appState.updateRetention(ageDays: appState.settings.retention.ageDays, maximumEntries: appState.settings.retention.maximumEntries, maximumImageBytes: $0) }
-                )) {
-                    ForEach(RetentionSettings.imageByteChoices, id: \.self) {
-                        Text(ByteCountFormatter.string(fromByteCount: $0, countStyle: .file)).tag($0)
-                    }
-                }
-                Text("\(UIStrings.pinnedUsage)：\(appState.summary.pinnedCount) 条，\(ByteCountFormatter.string(fromByteCount: appState.summary.pinnedImageBytes, countStyle: .file))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section(UIStrings.exclusionSection) {
-                Text(UIStrings.exclusionHelp).font(.caption).foregroundStyle(.secondary)
-                ForEach(appState.settings.excludedBundleIDs.sorted(), id: \.self) { bundleID in
-                    HStack {
-                        Text(bundleID).font(.system(.caption, design: .monospaced))
+        ScrollView {
+            VStack(spacing: PM.padM) {
+                section(icon: "gearshape", title: UIStrings.recordingSection) {
+                    row {
+                        Text(UIStrings.recordingStatus)
                         Spacer()
-                        Button(UIStrings.delete) { appState.removeExcludedBundleID(bundleID) }
+                        Toggle("", isOn: Binding(
+                            get: { appState.isRecording },
+                            set: { _ in appState.toggleRecording() }
+                        ))
+                        .labelsHidden()
+                    }
+                    row {
+                        Text(UIStrings.launchAtLogin)
+                        Spacer()
+                        Toggle("", isOn: Binding(
+                            get: { appState.settings.launchAtLogin },
+                            set: { appState.setLaunchAtLogin($0) }
+                        ))
+                        .labelsHidden()
                     }
                 }
-                HStack {
-                    TextField(UIStrings.addBundleID, text: $newBundleID)
-                    Button(UIStrings.add) {
-                        appState.addExcludedBundleID(newBundleID)
-                        newBundleID = ""
+
+                section(icon: "keyboard", title: UIStrings.hotKeySection) {
+                    row {
+                        Text(UIStrings.hotKeyLabel)
+                        Spacer()
+                        Text(displayName(appState.settings.hotKeyChord)).font(.system(.body, design: .monospaced))
+                        Button(UIStrings.recordHotKey) { isRecordingHotKey = true }
+                        Button(UIStrings.resetHotKey) { _ = appState.resetHotKey() }
+                    }
+                    if isRecordingHotKey {
+                        VStack(alignment: .leading, spacing: PM.padS) {
+                            Text(UIStrings.recordingHotKey).foregroundStyle(.secondary)
+                            HotKeyRecorderRepresentable(
+                                onRecord: { chord in
+                                    if appState.updateHotKey(chord) { isRecordingHotKey = false }
+                                },
+                                onInvalid: { appState.notice = UIStrings.invalidHotKey },
+                                onCancel: { isRecordingHotKey = false }
+                            )
+                            .frame(width: 1, height: 1)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, PM.padM)
+                        .padding(.bottom, PM.padS)
                     }
                 }
-            }
 
-            Section(UIStrings.permissionSection) {
-                Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGranted : UIStrings.accessibilityDenied)
-                HStack {
-                    Button(UIStrings.requestAccessibility) { appState.requestAccessibility() }
-                    Button(UIStrings.openAccessibility) { appState.openAccessibilitySettings() }
+                section(icon: "clock", title: UIStrings.retentionSection) {
+                    row {
+                        pickerRow(
+                            UIStrings.retentionDays,
+                            Binding(
+                                get: { appState.settings.retention.ageDays },
+                                set: { appState.updateRetention(ageDays: $0, maximumEntries: appState.settings.retention.maximumEntries, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
+                            )
+                        ) {
+                            ForEach(RetentionSettings.ageChoices, id: \.self) { Text("\($0) 天").tag($0) }
+                        }
+                    }
+                    row {
+                        pickerRow(
+                            UIStrings.retentionCount,
+                            Binding(
+                                get: { appState.settings.retention.maximumEntries },
+                                set: { appState.updateRetention(ageDays: appState.settings.retention.ageDays, maximumEntries: $0, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
+                            )
+                        ) {
+                            ForEach(RetentionSettings.entryCountChoices, id: \.self) { Text("\($0) 条").tag($0) }
+                        }
+                    }
+                    row {
+                        pickerRow(
+                            UIStrings.retentionImageBytes,
+                            Binding(
+                                get: { appState.settings.retention.maximumImageBytes },
+                                set: { appState.updateRetention(ageDays: appState.settings.retention.ageDays, maximumEntries: appState.settings.retention.maximumEntries, maximumImageBytes: $0) }
+                            )
+                        ) {
+                            ForEach(RetentionSettings.imageByteChoices, id: \.self) {
+                                Text(ByteCountFormatter.string(fromByteCount: $0, countStyle: .file)).tag($0)
+                            }
+                        }
+                    }
+                    row {
+                        Text("\(UIStrings.pinnedUsage)：\(appState.summary.pinnedCount) 条，\(ByteCountFormatter.string(fromByteCount: appState.summary.pinnedImageBytes, countStyle: .file))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                }
+
+                section(icon: "eye.slash", title: UIStrings.exclusionSection) {
+                    row {
+                        Text(UIStrings.exclusionHelp).font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                    ForEach(appState.settings.excludedBundleIDs.sorted(), id: \.self) { bundleID in
+                        row {
+                            Text(bundleID).font(.system(.caption, design: .monospaced))
+                            Spacer()
+                            Button(UIStrings.delete) { appState.removeExcludedBundleID(bundleID) }
+                        }
+                    }
+                    row {
+                        TextField(UIStrings.addBundleID, text: $newBundleID)
+                        Button(UIStrings.add) {
+                            appState.addExcludedBundleID(newBundleID)
+                            newBundleID = ""
+                        }
+                    }
+                }
+
+                section(icon: "lock.shield", title: UIStrings.permissionSection) {
+                    row {
+                        Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGranted : UIStrings.accessibilityDenied)
+                        Spacer()
+                    }
+                    row {
+                        Button(UIStrings.requestAccessibility) { appState.requestAccessibility() }
+                        Button(UIStrings.openAccessibility) { appState.openAccessibilitySettings() }
+                        Spacer()
+                    }
+                }
+
+                section(icon: "hand.raised", title: UIStrings.privacySection) {
+                    row {
+                        Text(UIStrings.privacyDetails)
+                            .font(.caption)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                    }
+                    row {
+                        Button(UIStrings.clearHistory, role: .destructive) { appState.requestClear() }
+                        Spacer()
+                    }
+                }
+
+                if let notice = appState.notice {
+                    Text(notice)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-
-            Section(UIStrings.privacySection) {
-                Text(UIStrings.privacyDetails).font(.caption).fixedSize(horizontal: false, vertical: true)
-                Button(UIStrings.clearHistory, role: .destructive) { appState.requestClear() }
-            }
-
-            if let notice = appState.notice {
-                Text(notice).foregroundStyle(.secondary)
-            }
+            .padding(PM.padL)
+            .frame(maxWidth: .infinity)
         }
-        .formStyle(.grouped)
-        .padding()
         .frame(width: 680, height: 760)
+    }
+
+    private func section<Content: View>(
+        icon: String,
+        title: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Label(title, systemImage: icon)
+                .font(.headline)
+                .padding(.horizontal, PM.padM)
+                .padding(.top, PM.padM)
+                .padding(.bottom, PM.padS)
+            content()
+        }
+        .pmCard()
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func row<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        HStack(spacing: PM.padM) {
+            content()
+        }
+        .padding(.horizontal, PM.padM)
+        .padding(.vertical, 6)
+    }
+
+    private func pickerRow<Value: Hashable, Options: View>(
+        _ label: String,
+        _ selection: Binding<Value>,
+        @ViewBuilder options: () -> Options
+    ) -> some View {
+        HStack {
+            Text(label)
+            Spacer()
+            Picker("", selection: selection) {
+                options()
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .frame(width: 180)
+        }
     }
 
     private func displayName(_ chord: HotKeyChord) -> String {
