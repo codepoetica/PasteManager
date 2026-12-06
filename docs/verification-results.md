@@ -106,7 +106,7 @@ TextEdit was launched during the unsuccessful paste-target automation. No contro
 
 ## v0.2.0 UI/Dock/icon changes — verification status (2026-12-06)
 
-Automated: 62 tests (8 new UI-decision tests for badge/section/pause-action logic) pass via the CLT runner; the registration guard reports 62; Release build, ad hoc signature, and Info.plist lint pass. CI (macos-15, arm64) runs the full suite including `swift test` on the same commit — run [47601964833](https://github.com/codepoetica/PasteManager/actions/runs/47601964833), commit `e61907c`, **success**. Local target macOS 13.7.8 Intel, light mode.
+Automated: 65 tests (8 UI-decision tests, 3 schema-versioning tests) pass via the CLT runner; the registration guard reports 65; Release build, ad hoc signature, and Info.plist lint pass. CI (macos-15, arm64) runs the full suite including `swift test` — green on the tagged release commit `1860777` (run [47601964833](https://github.com/codepoetica/PasteManager/actions/runs/47601964833)), which is the source of the published v0.2.0 zip (`PasteManager-v0.2.0-macos-x86_64.zip`, SHA-256 `cacbdaf90f17b7f36fd1a12ab7daac5e4b95e40f69ba39f81d5736973d95012e`, [Release](https://github.com/codepoetica/PasteManager/releases/tag/v0.2.0)). Local target macOS 13.7.8 Intel, light mode. The persistence error-logging channel (H1) has no naturally-occurring failure to observe yet; synthetic verification of log output is pending.
 
 Observed on a real launch of the dist build with real history data:
 
