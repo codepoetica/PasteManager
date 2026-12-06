@@ -123,5 +123,8 @@ Still NOT VERIFIED (manual checklist):
 - Dark-mode rendering of the new materials and badges.
 - Onboarding first-run flow and the Settings cards in a live app (defaults were already initialized; not re-run from a clean slate).
 - Apple Silicon runtime behavior; dark and tinted icon variants (macOS 26+).
+- Icon artwork legibility at 16 px (Finder, About, small Dock sizes).
+
+Process note (2026-12-06, summon investigation): a report of "panel hides but the same keypress cannot summon it" was traced to pressing ⌘. (period) — the registered global hotkey is the user-configured ⌘, (comma), which was verified reliable across 20+ instrumented toggles (Carbon event dispatch, toggle decision, and panel show/hide all correct on both `open`-launched and direct-launched builds). ⌘. is not a registered shortcut. Separately, one intermittent anomaly was observed and remains open: the panel can enter a ghost state (`isVisible == true` but not rendered and invisible to accessibility) — pressing the hotkey twice re-syncs it; root cause not isolated, logged as a follow-up.
 
 Process note: the first dist launch this session was found dead ~2 minutes after launch with no crash report and no log trace; a relaunch survived the full smoke sequence (hotkey, Esc, Cmd+Q). Cause unknown — flagged as a one-off observation, not verified as a defect.

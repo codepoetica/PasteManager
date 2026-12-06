@@ -33,7 +33,7 @@ The deliverable is source code, automated tests, a build script, a locally runna
 
 ## 4. History Panel and Interaction
 
-- Display a floating panel centered on the active screen, with a search field at the top, history list on the left, and preview on the right.
+- Display a floating panel centered on the active screen, with a search field at the top, a sectioned history list, and a fixed preview bar at the bottom.
 - Follow the system light/dark appearance. No custom themes.
 - Default global invocation hotkey: `Option + Shift + V`.
 - Allow hotkey recording, reset to default, persistence, and registration-conflict errors. Do not register other global hotkeys.
