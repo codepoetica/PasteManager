@@ -106,7 +106,7 @@ TextEdit was launched during the unsuccessful paste-target automation. No contro
 
 ## v0.2.0 UI/Dock/icon changes — verification status (2026-12-06)
 
-Automated: 62 tests (8 new UI-decision tests for badge/section/pause-action logic) pass via the CLT runner; the registration guard reports 62; Release build, ad hoc signature, and Info.plist lint pass. Local target macOS 13.7.8 Intel, light mode.
+Automated: 62 tests (8 new UI-decision tests for badge/section/pause-action logic) pass via the CLT runner; the registration guard reports 62; Release build, ad hoc signature, and Info.plist lint pass. CI (macos-15, arm64) runs the full suite including `swift test` on the same commit — run [47601964833](https://github.com/codepoetica/PasteManager/actions/runs/47601964833), commit `e61907c`, **success**. Local target macOS 13.7.8 Intel, light mode.
 
 Observed on a real launch of the dist build with real history data:
 
