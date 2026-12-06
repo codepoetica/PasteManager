@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1 — 2026-12-06
+
+### Fixed
+
+- Arrow-key navigation now scrolls the history list so the selected row stays visible.
+- Returning to the top of the list no longer leaves the first row partially hidden under pinned section headers.
+
 ## v0.2.0 — 2026-12-06
 
 ### Added
