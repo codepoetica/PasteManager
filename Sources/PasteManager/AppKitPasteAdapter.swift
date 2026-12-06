@@ -28,6 +28,9 @@ final class AppKitPasteAdapter: PasteActionAdapting {
     }
 
     func setPreviousApplication(_ application: NSRunningApplication?) {
+        PersistenceLog.paste.info(
+            "captured previous app: \(application?.bundleIdentifier ?? "nil", privacy: .public)"
+        )
         previousApplication = application
     }
 
@@ -48,12 +51,22 @@ final class AppKitPasteAdapter: PasteActionAdapting {
     }
 
     func restorePreviousApplication() async throws {
-        guard permission.isGranted else { throw PasteAdapterError.accessibilityDenied }
+        guard permission.isGranted else {
+            PersistenceLog.paste.error("restore skipped: accessibility not granted")
+            throw PasteAdapterError.accessibilityDenied
+        }
         guard let application = previousApplication, !application.isTerminated else {
+            PersistenceLog.paste.error(
+                "restore failed: previous app unavailable (nil: \(self.previousApplication == nil, privacy: .public))"
+            )
             throw PasteAdapterError.previousApplicationUnavailable
         }
-        if application.isActive { return }
+        if application.isActive {
+            PersistenceLog.paste.info("restore skipped: previous app already active")
+            return
+        }
         guard application.activate(options: [.activateAllWindows]) else {
+            PersistenceLog.paste.error("restore failed: activate returned false")
             throw PasteAdapterError.activationFailed
         }
 
@@ -61,11 +74,17 @@ final class AppKitPasteAdapter: PasteActionAdapting {
             if application.isActive { return }
             try await Task.sleep(nanoseconds: 20_000_000)
         }
-        guard application.isActive else { throw PasteAdapterError.activationFailed }
+        PersistenceLog.paste.error(
+            "restore failed: app never became active (\(application.bundleIdentifier ?? "?", privacy: .public))"
+        )
+        throw PasteAdapterError.activationFailed
     }
 
     func simulatePaste() throws {
-        guard permission.isGranted else { throw PasteAdapterError.accessibilityDenied }
+        guard permission.isGranted else {
+            PersistenceLog.paste.error("simulatePaste skipped: accessibility not granted")
+            throw PasteAdapterError.accessibilityDenied
+        }
         guard let source = CGEventSource(stateID: .hidSystemState),
               let keyDown = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ANSI_V), keyDown: true),
               let keyUp = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ANSI_V), keyDown: false) else {

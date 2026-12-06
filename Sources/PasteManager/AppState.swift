@@ -244,13 +244,17 @@ final class AppState: ObservableObject {
                 }
                 switch result {
                 case .copied:
+                    PersistenceLog.paste.info("copy-only result")
                     notice = UIStrings.copied
                 case .pasted:
+                    PersistenceLog.paste.info("auto-paste succeeded")
                     notice = nil
-                case .copyFailed:
+                case .copyFailed(let message):
+                    PersistenceLog.paste.error("copy failed: \(message, privacy: .public)")
                     notice = UIStrings.copyFailed
                     panel?.show()
-                case .copiedButPasteFailed:
+                case .copiedButPasteFailed(_, let message):
+                    PersistenceLog.paste.error("auto-paste failed after copy: \(message, privacy: .public)")
                     notice = UIStrings.pasteFailed
                     panel?.show()
                 }

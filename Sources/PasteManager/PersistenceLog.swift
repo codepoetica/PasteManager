@@ -5,4 +5,5 @@ import os
 /// errors, counts, timestamps are the permitted log surface).
 enum PersistenceLog {
     static let history = Logger(subsystem: "com.local.PasteManager", category: "history")
+    static let paste = Logger(subsystem: "com.local.PasteManager", category: "paste")
 }
