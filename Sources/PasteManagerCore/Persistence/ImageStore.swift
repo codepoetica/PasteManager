@@ -112,7 +112,7 @@ internal final class ImageStore {
         return String(remainder.dropFirst(37))
     }
 
-    private func url(for storedName: String) throws -> URL {
+    func url(for storedName: String) throws -> URL {
         guard !storedName.isEmpty, storedName == URL(fileURLWithPath: storedName).lastPathComponent else {
             throw HistoryError.invalidImagePath
         }

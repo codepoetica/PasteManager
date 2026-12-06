@@ -69,8 +69,8 @@ struct EntryPreviewView: View {
             guard let entry, entry.kind == .image else { return }
             let state = appState
             let image = await Task.detached(priority: .userInitiated) { () -> NSImage? in
-                guard let data = try? state.imageData(for: entry) else { return nil }
-                return Thumbnail.make(data: data, maxPixelSize: 800)
+                guard let url = try? state.imageFileURL(for: entry) else { return nil }
+                return Thumbnail.make(url: url, maxPixelSize: 800)
             }.value
             guard !Task.isCancelled else { return }
             thumbnail = image

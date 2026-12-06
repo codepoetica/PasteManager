@@ -101,6 +101,10 @@ final class AppState: ObservableObject {
         try repository.imageData(for: entry)
     }
 
+    nonisolated func imageFileURL(for entry: ClipboardEntry) throws -> URL {
+        try repository.imageFileURL(for: entry)
+    }
+
     var accessibilityIsGranted: Bool {
         permission.isGranted
     }

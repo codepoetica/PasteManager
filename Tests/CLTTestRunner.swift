@@ -71,7 +71,9 @@ struct CLTTestRunner {
             ("PauseActionTests.testPauseActionShowsOnboardingOnlyWhenNotStarted", { PauseActionTests().testPauseActionShowsOnboardingOnlyWhenNotStarted() }),
             ("SchemaVersionTests.testFreshDatabaseGetsCurrentSchemaVersion", { try SchemaVersionTests().testFreshDatabaseGetsCurrentSchemaVersion() }),
             ("SchemaVersionTests.testLegacyDatabaseIsStampedWithoutDataLoss", { try SchemaVersionTests().testLegacyDatabaseIsStampedWithoutDataLoss() }),
-            ("SchemaVersionTests.testRefusesDatabaseFromNewerSchemaVersion", { try SchemaVersionTests().testRefusesDatabaseFromNewerSchemaVersion() })
+            ("SchemaVersionTests.testRefusesDatabaseFromNewerSchemaVersion", { try SchemaVersionTests().testRefusesDatabaseFromNewerSchemaVersion() }),
+            ("ImageFileURLTests.testImageFileURLPointsAtStoredFile", { try ImageFileURLTests().testImageFileURLPointsAtStoredFile() }),
+            ("ImageFileURLTests.testImageFileURLRejectsNonImageEntries", { try ImageFileURLTests().testImageFileURLRejectsNonImageEntries() })
         ]
 
         let arguments = Array(CommandLine.arguments.dropFirst())

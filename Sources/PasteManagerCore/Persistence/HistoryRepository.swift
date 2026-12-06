@@ -123,6 +123,15 @@ public final class HistoryRepository {
         return try imageStore.read(storedName: path)
     }
 
+    /// URL of the stored image file, enabling streaming consumers (e.g. image
+    /// down-sampling straight from disk without loading the original into memory).
+    public func imageFileURL(for entry: ClipboardEntry) throws -> URL {
+        guard entry.kind == .image, let path = entry.imagePath else { throw HistoryError.invalidImagePath }
+        return try synchronized {
+            try imageStore.url(for: path)
+        }
+    }
+
     internal func synchronized<T>(_ body: () throws -> T) throws -> T {
         lock.lock()
         defer { lock.unlock() }

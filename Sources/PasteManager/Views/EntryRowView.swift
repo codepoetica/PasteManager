@@ -84,8 +84,8 @@ struct EntryRowView: View {
         let state = appState
         let current = entry
         let image = await Task.detached(priority: .userInitiated) { () -> NSImage? in
-            guard let data = try? state.imageData(for: current) else { return nil }
-            return Thumbnail.make(data: data, maxPixelSize: 64)
+            guard let url = try? state.imageFileURL(for: current) else { return nil }
+            return Thumbnail.make(url: url, maxPixelSize: 64)
         }.value
         guard !Task.isCancelled else { return }
         thumbnail = image

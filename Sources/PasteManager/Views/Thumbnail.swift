@@ -2,9 +2,11 @@ import AppKit
 import ImageIO
 
 /// Downsampled thumbnail generation shared by entry rows and the preview.
+/// Reads straight from the file URL so full-size originals (up to 100 MB)
+/// are never loaded into memory.
 enum Thumbnail {
-    static func make(data: Data, maxPixelSize: Int) -> NSImage? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+    static func make(url: URL, maxPixelSize: Int) -> NSImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
