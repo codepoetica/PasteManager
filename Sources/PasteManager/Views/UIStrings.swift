@@ -76,6 +76,7 @@ public enum UIStrings {
     public static let permissionSection = "权限"
     public static let permissionRequired = "需要辅助功能权限"
     public static let accessibilityGrantedDetail = "自动粘贴已就绪。"
+    public static let accessibilityRelaunchHint = "系统设置已开启但仍显示未授权时，请完全退出并重新打开应用。"
     public static let accessibilityGranted = "辅助功能权限已授权"
     public static let accessibilityDenied = "未授权时仍可记录、搜索和复制"
     public static let requestAccessibility = "授权自动粘贴"

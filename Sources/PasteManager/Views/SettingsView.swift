@@ -62,6 +62,11 @@ struct SettingsView: View {
                             Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGrantedDetail : UIStrings.accessibilityDenied)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                            if !appState.accessibilityIsGranted {
+                                Text(UIStrings.accessibilityRelaunchHint)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         Spacer()
                     }
