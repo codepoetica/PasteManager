@@ -33,6 +33,12 @@ func renderPNG(size S: Int) -> Data? {
     let s = CGFloat(S)
     let scale = s / 1024.0
 
+    // Apple macOS icon grid: the artwork occupies 824/1024 of the canvas,
+    // centered, with a transparent margin so Dock/Finder/Launchpad align it
+    // with every other app's icon.
+    let artwork = 824.0 * scale
+    let inset = (s - artwork) / 2
+
     guard let rep = NSBitmapImageRep(
         bitmapDataPlanes: nil,
         pixelsWide: S,
@@ -55,11 +61,11 @@ func renderPNG(size S: Int) -> Data? {
     let cg = context.cgContext
 
     // Background squircle with the top-left → bottom-right gradient.
-    let canvasRect = NSRect(x: 0, y: 0, width: s, height: s)
+    let canvasRect = NSRect(x: inset, y: inset, width: artwork, height: artwork)
     let squircle = NSBezierPath(
         roundedRect: canvasRect,
-        xRadius: 0.225 * s,
-        yRadius: 0.225 * s
+        xRadius: 0.225 * artwork,
+        yRadius: 0.225 * artwork
     )
     squircle.addClip()
     let gradient = CGGradient(
@@ -69,16 +75,16 @@ func renderPNG(size S: Int) -> Data? {
     )!
     cg.drawLinearGradient(
         gradient,
-        start: CGPoint(x: 0, y: s),
-        end: CGPoint(x: s, y: 0),
+        start: CGPoint(x: inset, y: inset + artwork),
+        end: CGPoint(x: inset + artwork, y: inset),
         options: []
     )
 
     // White clipboard board, centered.
-    let boardWidth = 0.62 * s
-    let boardHeight = 0.72 * s
-    let boardX = (s - boardWidth) / 2
-    let boardY = (s - boardHeight) / 2
+    let boardWidth = 0.62 * artwork
+    let boardHeight = 0.72 * artwork
+    let boardX = inset + (artwork - boardWidth) / 2
+    let boardY = inset + (artwork - boardHeight) / 2
     let boardRect = NSRect(x: boardX, y: boardY, width: boardWidth, height: boardHeight)
     let board = NSBezierPath(
         roundedRect: boardRect,
