@@ -48,6 +48,10 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
         appState.refresh()
         let size = appState.showOnboarding ? NSSize(width: 560, height: 480) : NSSize(width: 560, height: 640)
         panel.setContentSize(size)
+        // Break any cross-space limbo first: an ordered-in window living on
+        // another desktop reports isVisible=true, and makeKeyAndOrderFront
+        // would be a no-op that never migrates it to the active space.
+        panel.orderOut(nil)
         if let screen = NSScreen.main ?? NSScreen.screens.first {
             let frame = screen.visibleFrame
             panel.setFrameOrigin(NSPoint(
@@ -57,6 +61,10 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
         } else {
             panel.center()
         }
+        // .moveToActiveSpace makes the newly-visible window land on the
+        // ACTIVE space; without it the panel can stay pinned to the space it
+        // first appeared on, so the hotkey never summons it on other desktops.
+        panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
