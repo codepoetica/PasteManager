@@ -75,9 +75,10 @@ struct HistoryPanelView: View {
             .listStyle(.inset)
             .onChange(of: appState.control.selectedID) { selectedID in
                 // Keyboard navigation can move the selection outside the
-                // visible rows; scroll minimally to keep it on screen.
+                // visible rows. Center the selected row: minimal scrolling
+                // leaves it partially hidden under pinned section headers.
                 guard let selectedID else { return }
-                proxy.scrollTo(selectedID)
+                proxy.scrollTo(selectedID, anchor: .center)
             }
         }
         .overlay {
