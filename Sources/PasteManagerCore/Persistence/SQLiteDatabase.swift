@@ -6,6 +6,7 @@ public enum HistoryError: Error {
     case invalidImagePath
     case imageNotFound
     case corruptRow
+    case unsupportedSchema(version: Int)
 }
 
 internal let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
@@ -62,6 +63,17 @@ internal final class SQLiteDatabase {
 
     func checkpoint() throws {
         try execute("PRAGMA wal_checkpoint(TRUNCATE);")
+    }
+
+    /// Reads a scalar integer pragma (e.g. `user_version`).
+    func pragmaInt(_ name: String) throws -> Int64 {
+        try withStatement("PRAGMA \(name);") { statement in
+            let result = sqlite3_step(statement)
+            guard result == SQLITE_ROW else {
+                throw HistoryError.sqlite(code: result, message: "Unable to read pragma \(name)")
+            }
+            return sqlite3_column_int64(statement, 0)
+        }
     }
 
     static func bindText(_ statement: OpaquePointer, _ index: Int32, _ value: String?) throws {

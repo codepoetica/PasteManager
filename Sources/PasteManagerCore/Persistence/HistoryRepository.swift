@@ -2,6 +2,11 @@ import Foundation
 import SQLite3
 
 public final class HistoryRepository {
+    /// Schema version of the entries database. Version 1 is the v0.1.0/v0.2.0
+    /// layout; pre-versioning databases report user_version 0 and are stamped
+    /// to 1 on first open. Databases from newer versions refuse to open.
+    public static let schemaVersion = 1
+
     internal let database: SQLiteDatabase
     internal let imageStore: ImageStore
     internal let databaseURL: URL
@@ -39,6 +44,16 @@ public final class HistoryRepository {
                 ON entries(is_pinned DESC, last_used_at DESC, id DESC);
             CREATE INDEX IF NOT EXISTS entries_kind_index ON entries(kind);
         """)
+
+        // Schema versioning: stamp fresh/pre-versioning databases, refuse to
+        // open anything written by a newer application version.
+        let storedVersion = try database.pragmaInt("user_version")
+        guard storedVersion <= Int64(Self.schemaVersion) else {
+            throw HistoryError.unsupportedSchema(version: Int(storedVersion))
+        }
+        if storedVersion < Int64(Self.schemaVersion) {
+            try database.execute("PRAGMA user_version = \(Self.schemaVersion);")
+        }
     }
 
     public static func live() throws -> HistoryRepository {

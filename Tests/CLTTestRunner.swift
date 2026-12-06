@@ -68,7 +68,10 @@ struct CLTTestRunner {
             ("EntryDisplayTests.testSummaryIsNilForImageKind", { EntryDisplayTests().testSummaryIsNilForImageKind() }),
             ("ClipboardSectionsTests.testSplitsPinnedTodayEarlier", { ClipboardSectionsTests().testSplitsPinnedTodayEarlier() }),
             ("ClipboardSectionsTests.testPinnedEntryFromYesterdayStaysPinned", { ClipboardSectionsTests().testPinnedEntryFromYesterdayStaysPinned() }),
-            ("PauseActionTests.testPauseActionShowsOnboardingOnlyWhenNotStarted", { PauseActionTests().testPauseActionShowsOnboardingOnlyWhenNotStarted() })
+            ("PauseActionTests.testPauseActionShowsOnboardingOnlyWhenNotStarted", { PauseActionTests().testPauseActionShowsOnboardingOnlyWhenNotStarted() }),
+            ("SchemaVersionTests.testFreshDatabaseGetsCurrentSchemaVersion", { try SchemaVersionTests().testFreshDatabaseGetsCurrentSchemaVersion() }),
+            ("SchemaVersionTests.testLegacyDatabaseIsStampedWithoutDataLoss", { try SchemaVersionTests().testLegacyDatabaseIsStampedWithoutDataLoss() }),
+            ("SchemaVersionTests.testRefusesDatabaseFromNewerSchemaVersion", { try SchemaVersionTests().testRefusesDatabaseFromNewerSchemaVersion() })
         ]
 
         let arguments = Array(CommandLine.arguments.dropFirst())
