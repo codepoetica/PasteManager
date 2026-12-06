@@ -32,7 +32,7 @@ The current build is an **x86_64, ad hoc-signed** app. It is not notarized. Appl
 
 ## Distribution and installation
 
-A published v0.1.0 archive, when available, contains the same x86_64 ad hoc-signed app and a SHA-256 checksum. It is not Developer ID signed or notarized; review the source and build it yourself if you require a fully controlled trust path. Do not disable macOS security controls globally to install it.
+A published v0.2.0 archive, when available, contains the same x86_64 ad hoc-signed app and a SHA-256 checksum. It is not Developer ID signed or notarized; review the source and build it yourself if you require a fully controlled trust path. Do not disable macOS security controls globally to install it.
 
 To install a locally verified build, copy `dist/PasteManager.app` to `/Applications/PasteManager.app`. Repository preparation and application updates do not modify an already installed copy automatically.
 

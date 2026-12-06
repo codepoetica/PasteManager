@@ -34,7 +34,7 @@ bash Scripts/package_release.sh
 
 ## 分发与安装
 
-发布的 v0.1.0 归档（如可用）包含同样的 x86_64 ad hoc 签名应用和 SHA-256 校验和。它没有 Developer ID 签名，也未经公证；如果你需要完全可控的信任路径，请自行审查源码并从源码构建。不要为了安装它而全局关闭 macOS 的安全控制。
+发布的 v0.2.0 归档（如可用）包含同样的 x86_64 ad hoc 签名应用和 SHA-256 校验和。它没有 Developer ID 签名，也未经公证；如果你需要完全可控的信任路径，请自行审查源码并从源码构建。不要为了安装它而全局关闭 macOS 的安全控制。
 
 安装本地验证过的构建时，将 `dist/PasteManager.app` 拷贝到 `/Applications/PasteManager.app`。仓库准备和应用更新不会自动修改已安装的副本。
 

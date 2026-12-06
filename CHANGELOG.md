@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2026-12-06
 
 ### Added
 
@@ -10,6 +10,8 @@
 - Redesigned vibrancy history panel: pinned/today/earlier sections, source-app icons, type badges, inline image thumbnails, and a fixed bottom preview bar.
 - Settings as system-settings-style grouped cards (通用 / 快捷键 / 保留策略 / 排除应用 / 权限 / 数据与隐私).
 - Onboarding card with the app icon, a privacy-promise card, and a first-run accessibility shortcut.
+- Schema versioning for the history database (`PRAGMA user_version`): pre-versioning databases are stamped to version 1 without data loss; databases from newer application versions refuse to open.
+- Persistence error logging (SQLite error codes and messages only — clipboard content is never logged).
 
 ### Changed
 
