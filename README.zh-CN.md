@@ -22,6 +22,7 @@ PasteManager 记录新复制的文本、RTF 和图片；提供字面搜索与预
 
 ```bash
 brew tap codepoetica/tap
+brew trust codepoetica/tap
 brew install --cask pastemanager
 ```
 

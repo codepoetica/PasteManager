@@ -20,6 +20,7 @@ PasteManager records new text, RTF, and image copies; provides literal search an
 
 ```bash
 brew tap codepoetica/tap
+brew trust codepoetica/tap
 brew install --cask pastemanager
 ```
 
