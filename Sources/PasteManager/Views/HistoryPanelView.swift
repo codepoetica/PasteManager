@@ -54,24 +54,32 @@ struct HistoryPanelView: View {
 
     private var listSection: some View {
         let sections = ClipboardSections.split(appState.entries, now: Date())
-        return List(selection: appState.selectionBinding) {
-            if !sections.pinned.isEmpty {
-                Section(UIStrings.pinnedSection) {
-                    ForEach(sections.pinned) { entryRow($0) }
+        return ScrollViewReader { proxy in
+            List(selection: appState.selectionBinding) {
+                if !sections.pinned.isEmpty {
+                    Section(UIStrings.pinnedSection) {
+                        ForEach(sections.pinned) { entryRow($0) }
+                    }
+                }
+                if !sections.today.isEmpty {
+                    Section(UIStrings.todaySection) {
+                        ForEach(sections.today) { entryRow($0) }
+                    }
+                }
+                if !sections.earlier.isEmpty {
+                    Section(UIStrings.earlierSection) {
+                        ForEach(sections.earlier) { entryRow($0) }
+                    }
                 }
             }
-            if !sections.today.isEmpty {
-                Section(UIStrings.todaySection) {
-                    ForEach(sections.today) { entryRow($0) }
-                }
-            }
-            if !sections.earlier.isEmpty {
-                Section(UIStrings.earlierSection) {
-                    ForEach(sections.earlier) { entryRow($0) }
-                }
+            .listStyle(.inset)
+            .onChange(of: appState.control.selectedID) { selectedID in
+                // Keyboard navigation can move the selection outside the
+                // visible rows; scroll minimally to keep it on screen.
+                guard let selectedID else { return }
+                proxy.scrollTo(selectedID)
             }
         }
-        .listStyle(.inset)
         .overlay {
             if appState.entries.isEmpty {
                 VStack(spacing: PM.padS) {
@@ -105,6 +113,7 @@ struct HistoryPanelView: View {
 
     private func entryRow(_ entry: ClipboardEntry) -> some View {
         EntryRowView(appState: appState, entry: entry)
+            .id(entry.id)
             .tag(entry.id)
             .onTapGesture(count: 1) {
                 searchFocused = false
