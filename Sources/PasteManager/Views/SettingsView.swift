@@ -63,9 +63,9 @@ struct SettingsView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             if !appState.accessibilityIsGranted {
-                                Text(UIStrings.accessibilityRelaunchHint)
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                Text(UIStrings.accessibilityStep1).font(.caption2).foregroundStyle(.secondary)
+                                Text(UIStrings.accessibilityStep2).font(.caption2).foregroundStyle(.secondary)
+                                Text(UIStrings.accessibilityStep3).font(.caption2).foregroundStyle(.secondary)
                             }
                         }
                         Spacer()
