@@ -21,7 +21,6 @@ public enum UIStrings {
 
     public static let onboardingTitle = "欢迎使用 PasteManager"
     public static let onboardingBody = "仅在点击“开始记录”后读取新复制的内容。历史仅保存在本机，不会上传。"
-    public static let onboardingPrivacy = "默认排除常见密码管理器和带敏感标记的内容。历史数据库不做独立加密，也不进入系统备份。"
     public static let startRecording = "开始记录"
     public static let launchAtLogin = "登录时启动"
     public static let onboardingPrivacyCardTitle = "隐私承诺"

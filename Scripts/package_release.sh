@@ -2,7 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${VERSION:-0.1.0}"
+# Info.plist is the single source of truth for the release version.
+VERSION="${VERSION:-$(plutil -extract CFBundleShortVersionString raw "$ROOT/Resources/Info.plist")}"
 APP="$ROOT/dist/PasteManager.app"
 ZIP="$ROOT/dist/PasteManager-v${VERSION}-macos-universal.zip"
 bash "$ROOT/Scripts/run_tests.sh"
