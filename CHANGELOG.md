@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.3 — 2026-12-06
+
+### Fixed
+
+- The panel now summons onto the active desktop: under the .regular activation policy it previously stayed pinned to the space it first appeared on, so the hotkey never summoned it on other desktops (this also explains the intermittent "ghost panel" reports).
+
+### Changed
+
+- Image thumbnails stream directly from disk instead of loading full-size originals (up to 100 MB) into memory while scrolling.
+- The package version is derived from Info.plist (single source of truth).
+
 ## v0.2.2 — 2026-12-06
 
 ### Changed
