@@ -22,7 +22,7 @@ swiftc \
     -swift-version 5 -target "$TARGET" -sdk "$SDK_PATH" \
     -module-cache-path "$BUILD_DIR/module-cache" \
     -emit-executable -module-name PasteManagerTests \
-    -I "$BUILD_DIR" "${sources[@]}" \
+    -I "$BUILD_DIR" -I "$BUILD_DIR/$ARCH" "${sources[@]}" \
     "$BUILD_DIR/$ARCH/libPasteManagerCore.a" "$BUILD_DIR/libXCTest.a" \
     -lsqlite3 -o "$BUILD_DIR/PasteManagerTests"
 
