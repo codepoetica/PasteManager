@@ -24,6 +24,7 @@ struct HotKeyRecorderRepresentable: NSViewRepresentable {
 struct SettingsView: View {
     @ObservedObject var appState: AppState
     @State private var isRecordingHotKey = false
+    @State private var conflictMessage: String?
     @State private var newBundleID = ""
 
     var body: some View {
@@ -50,29 +51,97 @@ struct SettingsView: View {
                     }
                 }
 
+                section(icon: "lock.shield", title: UIStrings.permissionSection) {
+                    HStack(spacing: PM.padM) {
+                        Image(systemName: appState.accessibilityIsGranted ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
+                            .font(.system(size: 22))
+                            .foregroundStyle(appState.accessibilityIsGranted ? Color.green : Color.orange)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGranted : UIStrings.permissionRequired)
+                                .font(.subheadline.weight(.semibold))
+                            Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGrantedDetail : UIStrings.accessibilityDenied)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                    }
+                    .padding(PM.padM)
+                    .background(
+                        appState.accessibilityIsGranted ? Color.green.opacity(0.10) : Color.orange.opacity(0.14),
+                        in: RoundedRectangle(cornerRadius: 10)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10)
+                            .strokeBorder(appState.accessibilityIsGranted ? Color.green.opacity(0.28) : Color.orange.opacity(0.4))
+                    )
+                    .padding(.horizontal, PM.padM)
+                    .padding(.bottom, PM.padS)
+
+                    row {
+                        Button(UIStrings.requestAccessibility) { appState.requestAccessibility() }
+                        Button(UIStrings.openAccessibility) { appState.openAccessibilitySettings() }
+                        Spacer()
+                    }
+                }
+
                 section(icon: "keyboard", title: UIStrings.hotKeySection) {
                     row {
                         Text(UIStrings.hotKeyLabel)
                         Spacer()
-                        Text(displayName(appState.settings.hotKeyChord)).font(.system(.body, design: .monospaced))
-                        Button(UIStrings.recordHotKey) { isRecordingHotKey = true }
+                        Button {
+                            isRecordingHotKey = true
+                        } label: {
+                            Text(displayName(appState.settings.hotKeyChord))
+                                .font(.system(.body, design: .monospaced).weight(.semibold))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 5)
+                                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 7))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 7)
+                                        .strokeBorder(Color.accentColor.opacity(0.5))
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .help(UIStrings.recordHotKey)
                         Button(UIStrings.resetHotKey) { _ = appState.resetHotKey() }
                     }
                     if isRecordingHotKey {
-                        VStack(alignment: .leading, spacing: PM.padS) {
-                            Text(UIStrings.recordingHotKey).foregroundStyle(.secondary)
-                            HotKeyRecorderRepresentable(
-                                onRecord: { chord in
-                                    if appState.updateHotKey(chord) { isRecordingHotKey = false }
-                                },
-                                onInvalid: { appState.notice = UIStrings.invalidHotKey },
-                                onCancel: { isRecordingHotKey = false }
-                            )
-                            .frame(width: 1, height: 1)
+                        HStack(spacing: PM.padS) {
+                            Image(systemName: "circle.dotted")
+                            Text(UIStrings.recordingHotKey)
                         }
+                        .font(.callout)
+                        .foregroundStyle(Color.accentColor)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(PM.padS + 2)
+                        .background(Color.accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
                         .padding(.horizontal, PM.padM)
                         .padding(.bottom, PM.padS)
+                        HotKeyRecorderRepresentable(
+                            onRecord: { chord in
+                                if appState.updateHotKey(chord) {
+                                    isRecordingHotKey = false
+                                    conflictMessage = nil
+                                } else {
+                                    conflictMessage = UIStrings.hotKeyFailed
+                                }
+                            },
+                            onInvalid: {
+                                conflictMessage = UIStrings.invalidHotKey
+                            },
+                            onCancel: {
+                                isRecordingHotKey = false
+                                conflictMessage = nil
+                            }
+                        )
+                        .frame(width: 1, height: 1)
+                    } else if let conflictMessage {
+                        Text(conflictMessage)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, PM.padM)
+                            .padding(.bottom, PM.padS)
                     }
                 }
 
@@ -138,18 +207,6 @@ struct SettingsView: View {
                             appState.addExcludedBundleID(newBundleID)
                             newBundleID = ""
                         }
-                    }
-                }
-
-                section(icon: "lock.shield", title: UIStrings.permissionSection) {
-                    row {
-                        Text(appState.accessibilityIsGranted ? UIStrings.accessibilityGranted : UIStrings.accessibilityDenied)
-                        Spacer()
-                    }
-                    row {
-                        Button(UIStrings.requestAccessibility) { appState.requestAccessibility() }
-                        Button(UIStrings.openAccessibility) { appState.openAccessibilitySettings() }
-                        Spacer()
                     }
                 }
 
@@ -227,7 +284,23 @@ struct SettingsView: View {
         if chord.carbonModifiers & HotKeyChord.optionModifier != 0 { result += "⌥" }
         if chord.carbonModifiers & HotKeyChord.shiftModifier != 0 { result += "⇧" }
         if chord.carbonModifiers & HotKeyChord.commandModifier != 0 { result += "⌘" }
-        result += chord.keyCode == 9 ? "V" : "(\(chord.keyCode))"
+        result += keyLabel(chord.keyCode)
         return result
+    }
+
+    /// Human-readable labels for common keycodes; unknown ones fall back to the raw code.
+    private func keyLabel(_ keyCode: UInt32) -> String {
+        switch Int(keyCode) {
+        case 0...9, 11: // A S D F H G Z X C V B
+            let letters = ["A", "S", "D", "F", "H", "G", "Z", "X", "C", "V", "B"]
+            return letters[Int(keyCode)]
+        case 43: return ","
+        case 44: return "/"
+        case 45: return "N"
+        case 46: return "M"
+        case 47: return "."
+        case 49: return "Space"
+        default: return "(\(keyCode))"
+        }
     }
 }
