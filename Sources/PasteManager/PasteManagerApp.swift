@@ -35,6 +35,7 @@ final class PasteManagerApp: NSObject, NSApplicationDelegate {
             state.attach(panel: panel)
             installMainMenu()
         } catch {
+            PersistenceLog.history.critical("startup failed: \(String(describing: error), privacy: .public)")
             let alert = NSAlert()
             alert.alertStyle = .critical
             alert.messageText = UIStrings.appName

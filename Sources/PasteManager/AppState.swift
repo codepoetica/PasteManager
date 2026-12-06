@@ -167,6 +167,7 @@ final class AppState: ObservableObject {
             control.reconcileSelection(with: entries)
             summary = try repository.retentionSummary()
         } catch {
+            PersistenceLog.history.error("history operation failed: \(String(describing: error), privacy: .public)")
             notice = UIStrings.historyError
         }
     }
@@ -331,7 +332,10 @@ final class AppState: ObservableObject {
 
     private func saveSettings() {
         do { try settingsStore.save(settings) }
-        catch { notice = UIStrings.settingsSaveFailed }
+        catch {
+            PersistenceLog.history.error("settings save failed: \(String(describing: error), privacy: .public)")
+            notice = UIStrings.settingsSaveFailed
+        }
     }
 
     private func startPolling() {
@@ -368,7 +372,10 @@ final class AppState: ObservableObject {
                 do {
                     _ = try repository.record(content, source: source, at: date)
                     didRecord = true
-                } catch { notice = UIStrings.historyError }
+                } catch {
+                    PersistenceLog.history.error("history record failed: \(String(describing: error), privacy: .public)")
+                    notice = UIStrings.historyError
+                }
             case .ignored(let error):
                 switch error {
                 case .sensitive: notice = UIStrings.sensitiveIgnored
