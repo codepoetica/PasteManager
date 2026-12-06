@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml/badge.svg)](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/codepoetica/PasteManager)](https://github.com/codepoetica/PasteManager/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen)](docs/verification-results.md)
+[![Tests](https://img.shields.io/badge/tests-verified%20in%20CI-brightgreen)](docs/verification-results.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20Universal-blue)
 
