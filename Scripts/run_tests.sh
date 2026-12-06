@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT/Scripts/build_clt.sh"
+TARGET="$(target_for "$ARCH")"
 build_core
 
 swiftc \
@@ -22,7 +23,7 @@ swiftc \
     -module-cache-path "$BUILD_DIR/module-cache" \
     -emit-executable -module-name PasteManagerTests \
     -I "$BUILD_DIR" "${sources[@]}" \
-    "$BUILD_DIR/libPasteManagerCore.a" "$BUILD_DIR/libXCTest.a" \
+    "$BUILD_DIR/$ARCH/libPasteManagerCore.a" "$BUILD_DIR/libXCTest.a" \
     -lsqlite3 -o "$BUILD_DIR/PasteManagerTests"
 
 "$BUILD_DIR/PasteManagerTests" "$@"

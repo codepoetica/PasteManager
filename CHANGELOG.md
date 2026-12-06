@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.2 — 2026-12-06
+
+### Changed
+
+- The app is now built and distributed as a Universal Binary (Intel + Apple Silicon); a single universal zip replaces the per-architecture artifact. The Apple Silicon slice compiles and links in CI; its runtime behavior on real hardware remains unverified.
+
 ## v0.2.1 — 2026-12-06
 
 ### Fixed

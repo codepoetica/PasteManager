@@ -30,11 +30,11 @@ bash Scripts/package_release.sh
 
 归档产物写入 `dist/` 目录；打包过程不会推送或发布它。
 
-当前构建是 **x86_64、ad hoc 签名**的应用，未经公证（notarization）。Apple Silicon 与通用二进制（Universal Binary）构建尚未验证。
+当前构建是 **Universal 双架构（Intel + Apple Silicon）、ad hoc 签名**的应用，未经公证。Apple Silicon slice 已在 CI 中完成编译和链接，但其在真实硬件上的运行行为尚未验证。
 
 ## 分发与安装
 
-发布的 v0.2.0 归档（如可用）包含同样的 x86_64 ad hoc 签名应用和 SHA-256 校验和。它没有 Developer ID 签名，也未经公证；如果你需要完全可控的信任路径，请自行审查源码并从源码构建。不要为了安装它而全局关闭 macOS 的安全控制。
+v0.2.2 及之后的发布归档包含 Universal 双架构（Intel + Apple Silicon）、ad hoc 签名的应用和 SHA-256 校验和；v0.2.1 及更早的归档仅含 x86_64。它没有 Developer ID 签名，也未经公证；如果你需要完全可控的信任路径，请自行审查源码并从源码构建。不要为了安装它而全局关闭 macOS 的安全控制。
 
 安装本地验证过的构建时，将 `dist/PasteManager.app` 拷贝到 `/Applications/PasteManager.app`。仓库准备和应用更新不会自动修改已安装的副本。
 
