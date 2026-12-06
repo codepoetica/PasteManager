@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Application icon rendered into the app bundle (Finder, Dock, About, Launchpad).
+- Dock presence with a Dock menu: pause/resume, settings, clear history, quit.
+- Minimal main menu: About, Settings, Quit (Cmd+Q), and a standard Edit menu.
+- Redesigned vibrancy history panel: pinned/today/earlier sections, source-app icons, type badges, inline image thumbnails, and a fixed bottom preview bar.
+- Settings as system-settings-style grouped cards (通用 / 快捷键 / 保留策略 / 排除应用 / 权限 / 数据与隐私).
+- Onboarding card with the app icon, a privacy-promise card, and a first-run accessibility shortcut.
+
+### Changed
+
+- History window defaults to 560×640 (minimum 480×520).
+- The onboarding login-launch toggle moved to Settings; accessibility authorization stays on the first-run path.
+
 ## v0.1.0 — 2026-12-05
 
 Initial personal open-source release, licensed under MIT.

@@ -5,7 +5,7 @@ Use only non-sensitive synthetic content. Record PASS, FAIL, or NOT VERIFIED wit
 ## Launch and onboarding
 
 - [ ] Release bundle signature and Info.plist validation succeed.
-- [ ] App launches, shows no Dock icon, and displays a menu-bar icon.
+- [ ] App launches, shows a Dock icon, and displays a menu-bar icon.
 - [ ] First launch does not import the existing system clipboard.
 - [ ] Clicking 开始记录 starts recording; closing windows does not quit.
 

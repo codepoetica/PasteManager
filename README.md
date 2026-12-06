@@ -40,9 +40,9 @@ To install a locally verified build, copy `dist/PasteManager.app` to `/Applicati
 
 ## First launch and permissions
 
-1. Launch the app. It appears in the menu bar without a Dock icon.
+1. Launch the app. It appears in the menu bar and in the Dock.
 2. Read the onboarding privacy notice and click **开始记录**. Existing clipboard content is not imported.
-3. Optionally enable login launch. It is off by default and never overrides paused state.
+3. Optionally enable login launch in Settings. It is off by default and never overrides paused state.
 4. Automatic paste requires Accessibility permission. Without it, recording, search, preview, copy-only, and deletion still work. Use the settings buttons to request permission or open System Settings.
 
 ## Controls
@@ -55,7 +55,8 @@ To install a locally verified build, copy `dist/PasteManager.app` to `/Applicati
 - `Command + P`: toggle pinned.
 - Escape, clicking outside, or the global hotkey: close the panel.
 - Mouse single-click selects; double-click pastes.
-- Pause/resume, settings, clear history, and quit are available from the menu bar.
+- Pause/resume, settings, clear history, and quit are available from the menu bar and the Dock menu.
+- `Command + Q`: quit, from the app menu.
 
 Closing the panel or Settings does not quit recording. Use **退出 PasteManager** to quit.
 
@@ -83,7 +84,7 @@ When one pasteboard item contains both actual image bytes and text, PasteManager
 ## Architecture and verification
 
 - `PasteManagerCore`: models, validation, settings, SQLite, retention, monitor state, and paste coordination.
-- `PasteManager`: AppKit/SwiftUI adapters, menu bar, panel, hotkey, login item, permissions, and Chinese UI.
+- `PasteManager`: AppKit/SwiftUI adapters, menu bar, Dock integration, panel, hotkey, login item, permissions, and Chinese UI.
 - `README.zh-CN.md`: Simplified Chinese translation of this README (may lag behind the English version).
 - `docs/paste-manager-spec.md`: confirmed behavior and non-goals.
 - `docs/superpowers/plans/2026-12-05-paste-manager.md`: implementation plan.

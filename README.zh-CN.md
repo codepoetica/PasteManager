@@ -42,9 +42,9 @@ bash Scripts/package_release.sh
 
 ## 首次启动与权限
 
-1. 启动应用。它会出现在菜单栏，没有 Dock 图标。
+1. 启动应用。它会出现在菜单栏和 Dock 中。
 2. 阅读引导隐私说明并点击**开始记录**。已有的剪贴板内容不会被导入。
-3. 可选开启登录自启动。默认关闭，且永远不会覆盖暂停状态。
+3. 可在设置中开启登录自启动。默认关闭，且永远不会覆盖暂停状态。
 4. 自动粘贴需要辅助功能（Accessibility）权限。没有该权限时，记录、搜索、预览、仅复制和删除仍然可用。可通过设置中的按钮请求权限或打开系统设置。
 
 ## 快捷键与操作
@@ -57,7 +57,8 @@ bash Scripts/package_release.sh
 - `Command + P`：切换置顶。
 - Escape、点击面板外部或全局快捷键：关闭面板。
 - 鼠标单击选中；双击粘贴。
-- 暂停/恢复、设置、清空历史和退出都可在菜单栏菜单中使用。
+- 暂停/恢复、设置、清空历史和退出都可在菜单栏菜单和 Dock 菜单中使用。
+- `Command + Q`：通过应用菜单退出。
 
 关闭面板或设置不会退出记录。请使用**退出 PasteManager** 退出应用。
 
@@ -85,7 +86,7 @@ bash Scripts/package_release.sh
 ## 架构与验证
 
 - `PasteManagerCore`：模型、校验、设置、SQLite、保留策略、监控状态和粘贴协调。
-- `PasteManager`：AppKit/SwiftUI 适配层、菜单栏、面板、快捷键、登录项、权限和中文界面。
+- `PasteManager`：AppKit/SwiftUI 适配层、菜单栏、Dock 集成、面板、快捷键、登录项、权限和中文界面。
 - `README.zh-CN.md`：本 README 的简体中文翻译版。
 - `docs/paste-manager-spec.md`：已确认的行为和非目标。
 - `docs/superpowers/plans/2026-12-05-paste-manager.md`：实现计划。

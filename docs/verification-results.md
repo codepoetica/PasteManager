@@ -103,3 +103,25 @@ These were not executed successfully and must not be inferred from compilation o
 ## Environment/process note
 
 TextEdit was launched during the unsuccessful paste-target automation. No controlled TextEdit document or PasteManager test history remained at the end of verification.
+
+## v0.2.0 UI/Dock/icon changes — verification status (2026-12-06)
+
+Automated: 62 tests (8 new UI-decision tests for badge/section/pause-action logic) pass via the CLT runner; the registration guard reports 62; Release build, ad hoc signature, and Info.plist lint pass. Local target macOS 13.7.8 Intel, light mode.
+
+Observed on a real launch of the dist build with real history data:
+
+- App launches and stays running; the Dock shows the new clipboard icon with a running indicator. **VERIFIED.**
+- When active, the menu bar shows the PasteManager app menu plus the 编辑 Edit menu. **VERIFIED.**
+- The user's configured global hotkey (⌘,) opens the redesigned panel; Escape closes it; Cmd+Q quits. **VERIFIED.**
+- The panel renders the approved design: ultraThinMaterial background, pill search field, 全部/文本/图片 filter, 今天 section header, source-app icons, type badges, accent selection, fixed bottom preview bar, footer hints. **VERIFIED.**
+
+Still NOT VERIFIED (manual checklist):
+
+- Dock right-click menu contents (暂停/恢复, 设置, 清空历史, 退出) — not exercised through real mouse interaction.
+- About panel contents; Edit-menu cut/copy/paste/select-all in the search field and hotkey recorder.
+- Return paste, ⌘⏎ copy-only, ↑/↓ navigation, ⌘P pin, and Forward-Delete after the restyle (the keyboard monitors are untouched code, but the end-to-end paths were not re-exercised this session).
+- Dark-mode rendering of the new materials and badges.
+- Onboarding first-run flow and the Settings cards in a live app (defaults were already initialized; not re-run from a clean slate).
+- Apple Silicon runtime behavior; dark and tinted icon variants (macOS 26+).
+
+Process note: the first dist launch this session was found dead ~2 minutes after launch with no crash report and no log trace; a relaunch survived the full smoke sequence (hotkey, Esc, Cmd+Q). Cause unknown — flagged as a one-off observation, not verified as a defect.

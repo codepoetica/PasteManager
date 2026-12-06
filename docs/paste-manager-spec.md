@@ -23,11 +23,11 @@ The deliverable is source code, automated tests, a build script, a locally runna
 
 ## 3. Application Lifecycle and Permissions
 
-- Show a menu-bar icon and no Dock icon.
+- Show a menu-bar icon and a Dock icon; the Dock menu offers pause/resume, settings, clear history, and quit.
 - Closing the history panel or settings does not quit the application. Only the explicit Quit command stops background recording.
 - The first launch shows onboarding. Clipboard contents are not read until the user clicks “开始记录”.
 - Recording state persists across launches. A paused application remains paused until the user explicitly resumes it.
-- Offer “登录时启动”, disabled by default. Enabling login launch must not override paused or not-started state.
+- Offer “登录时启动” in Settings, disabled by default. Enabling login launch must not override paused or not-started state.
 - Accessibility permission is used only for simulated paste. Without it, recording, search, preview, deletion, and copy-only still work.
 - Explain the permission before requesting it, link to System Settings, and do not repeatedly block the user with prompts.
 
