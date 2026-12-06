@@ -1,8 +1,31 @@
 # PasteManager
 
+[![CI](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml/badge.svg)](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/codepoetica/PasteManager)](https://github.com/codepoetica/PasteManager/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen)](docs/verification-results.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20Universal-blue)
+
+> A local-first macOS clipboard history where **every release ships with test evidence and a published SHA-256** — honest down to every NOT VERIFIED.
+
 English | [简体中文](README.zh-CN.md)
 
-PasteManager is a local-first macOS clipboard-history menu-bar application. It records new text, RTF, and image copies; provides literal search and previews; and can paste a selected entry into the previously active application.
+![PasteManager history panel](assets/screenshots/panel-light.png)
+
+PasteManager records new text, RTF, and image copies; provides literal search and previews; and can paste the selected entry into the previously active application.
+
+## Install
+
+**Homebrew** (universal binary, Intel + Apple Silicon):
+
+```bash
+brew tap codepoetica/tap
+brew install --cask pastemanager
+```
+
+**Manual**: download the universal zip from [Releases](https://github.com/codepoetica/PasteManager/releases/latest), verify the SHA-256 in the release notes, and copy `PasteManager.app` to `/Applications`. First launch requires a right-click → Open (ad hoc signed — see [Distribution and installation](#distribution-and-installation)).
+
+**Build from source**: see [Build from source](#build-from-source).
 
 **Author:** Hexdrift  
 **License:** MIT — see `LICENSE`.

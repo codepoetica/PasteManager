@@ -1,10 +1,33 @@
 # PasteManager
 
+[![CI](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml/badge.svg)](https://github.com/codepoetica/PasteManager/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/codepoetica/PasteManager)](https://github.com/codepoetica/PasteManager/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-67%20passing-brightgreen)](docs/verification-results.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20Universal-blue)
+
+> 本地优先的 macOS 剪贴板历史——**每次发布都带测试对账与 SHA-256**，诚实到每一个 NOT VERIFIED。
+
 [English](README.md) | 简体中文
 
 > 本文档为英文版（canonical）的简体中文翻译，可能滞后于最新改动；如有出入，以英文版为准。
 
-PasteManager 是一个本地优先（local-first）的 macOS 剪贴板历史菜单栏应用。它记录新复制的文本、RTF 和图片；提供字面搜索与预览；并可将选中条目粘贴回之前活跃的应用。
+![PasteManager 历史面板](assets/screenshots/panel-light.png)
+
+PasteManager 记录新复制的文本、RTF 和图片；提供字面搜索与预览；并可将选中条目粘贴回之前活跃的应用。
+
+## 安装
+
+**Homebrew**（双架构，Intel + Apple Silicon）：
+
+```bash
+brew tap codepoetica/tap
+brew install --cask pastemanager
+```
+
+**手动安装**：从 [Releases](https://github.com/codepoetica/PasteManager/releases/latest) 下载 universal zip，核对发布说明中的 SHA-256，将 `PasteManager.app` 拷贝到 `/Applications`。首次启动需右键 → 打开（ad hoc 签名——详见[分发与安装](#分发与安装)）。
+
+**从源码构建**：见[从源码构建](#从源码构建)。
 
 **作者：** Hexdrift  
 **许可证：** MIT —— 见 `LICENSE`。
