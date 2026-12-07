@@ -54,7 +54,7 @@ bash Scripts/package_release.sh
 
 The archive is written under `dist/`; packaging never pushes or publishes it.
 
-The current build is a **Universal Binary (Intel + Apple Silicon), ad hoc-signed** app. It is not notarized. The Apple Silicon slice compiles and links in CI, but its runtime behavior has not been verified on real hardware.
+The current build is a **Universal Binary (Intel + Apple Silicon), ad hoc-signed** app. It is not notarized. The Apple Silicon slice has been verified on M1 hardware.
 
 ## Distribution and installation
 

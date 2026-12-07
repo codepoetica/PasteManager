@@ -26,7 +26,7 @@ GitHub Actions workflow `.github/workflows/ci.yml`, run [47548649572](https://gi
 - `Scripts/run_tests.sh`: passed — 54 tests executed, 0 failures.
 - `Scripts/build_app.sh`, `codesign --verify --deep --strict`, and `plutil -lint` on the Release bundle: passed on arm64.
 
-Apple Silicon (arm64) **compilation** is thereby verified; Apple Silicon runtime behavior, Universal Binary builds, and notarization remain **NOT VERIFIED**.
+Apple Silicon (arm64) **compilation** is thereby verified; Apple Silicon **runtime was verified on M1 hardware by the owner on 2026-12-07** (see the v0.2.3 section below); Universal Binary builds are shipped; notarization remains **NOT VERIFIED**.
 
 Two earlier runs (on `5f9bafc` and `9c3504b`) were cancelled by GitHub before any step executed because the workflow referenced the retired `macos-14` runner image; moving to `macos-15` fixed it.
 
@@ -45,7 +45,7 @@ Observed results:
 - Release binary and `dist/PasteManager.app` built successfully.
 - `valid on disk` and `satisfies its Designated Requirement`.
 - `Contents/Info.plist: OK`.
-- Signature is ad hoc. Notarization and Universal Binary are **NOT VERIFIED** locally. Apple Silicon compilation is verified in CI (see CI section); Apple Silicon runtime behavior is not.
+- Signature is ad hoc. Notarization remains **NOT VERIFIED**. Universal Binary is shipped; Apple Silicon runtime was verified on M1 hardware by the owner on 2026-12-07 (see the v0.2.3 section below).
 
 ## Real application checks — PASS
 
@@ -104,9 +104,9 @@ These were not executed successfully and must not be inferred from compilation o
 
 TextEdit was launched during the unsuccessful paste-target automation. No controlled TextEdit document or PasteManager test history remained at the end of verification.
 
-## v0.2.0 UI/Dock/icon changes — verification status (2026-12-06)
+## v0.2.0–v0.2.3 UI/Dock/icon changes — verification status (2026-12-06/07)
 
-Automated: 67 tests (8 UI-decision tests, 3 schema-versioning tests, 2 image-URL tests) pass via the CLT runner; the registration guard reports 67; Release build, ad hoc signature, and Info.plist lint pass. The app is built and distributed as a **Universal Binary (x86_64 + arm64)** — CI (macos-15, arm64 runner) compiles both slices including the cross-compiled x86_64 one, green on the tagged release commit `ae41c29`, the source of the published v0.2.3 universal zip (`PasteManager-v0.2.3-macos-universal.zip`, SHA-256 `8d206282c7bdc1107f5de464510317f6d5980ae2b70d1e1c960accca1fcbf39b`, [Release](https://github.com/codepoetica/PasteManager/releases/tag/v0.2.3); the package version is now derived from Info.plist at packaging time). The x86_64 slice is verified daily on the author's Intel Mac (macOS 13.7.8, light mode); the **arm64 slice's runtime behavior on real Apple Silicon hardware remains NOT VERIFIED** (it compiles, links, and passes `swift test` on the arm64 CI runner). The cross-desktop summon fix was verified live (summoning the panel over a fullscreen-video space). The persistence error-logging channel (H1) and the paste-pipeline logging are live. Field-confirmed on 2026-12-06: after replacing the installed binary, the Accessibility toggle stays ON in System Settings but the new binary is untrusted (audit H6 confirmed live) — auto-paste silently degrades to copy-only until the toggle is switched off/on (rewriting the TCC record for the new cdhash); the settings banner now guides users through this. After the re-grant, end-to-end auto-paste (capture → activate previous app → synthetic ⌘V) was confirmed working by the owner. Any future auto-paste failure logs its exact stage (paste category, `com.local.PasteManager`).
+Automated: 67 tests (8 UI-decision tests, 3 schema-versioning tests, 2 image-URL tests) pass via the CLT runner; the registration guard reports 67; Release build, ad hoc signature, and Info.plist lint pass. The app is built and distributed as a **Universal Binary (x86_64 + arm64)** — CI (macos-15, arm64 runner) compiles both slices including the cross-compiled x86_64 one, green on the tagged release commit `ae41c29`, the source of the published v0.2.3 universal zip (`PasteManager-v0.2.3-macos-universal.zip`, SHA-256 `8d206282c7bdc1107f5de464510317f6d5980ae2b70d1e1c960accca1fcbf39b`, [Release](https://github.com/codepoetica/PasteManager/releases/tag/v0.2.3); the package version is now derived from Info.plist at packaging time). The x86_64 slice is verified daily on the author's Intel Mac (macOS 13.7.8, light mode); the **arm64 slice was verified on real Apple Silicon hardware (M1) by the owner on 2026-12-07** (installation and runtime confirmed; the owner is the M1 user to confirm detailed feature scope). The cross-desktop summon fix was verified live (summoning the panel over a fullscreen-video space). The persistence error-logging channel (H1) and the paste-pipeline logging are live. Field-confirmed on 2026-12-06: after replacing the installed binary, the Accessibility toggle stays ON in System Settings but the new binary is untrusted (audit H6 confirmed live) — auto-paste silently degrades to copy-only until the toggle is switched off/on (rewriting the TCC record for the new cdhash); the settings banner now guides users through this. After the re-grant, end-to-end auto-paste (capture → activate previous app → synthetic ⌘V) was confirmed working by the owner. Any future auto-paste failure logs its exact stage (paste category, `com.local.PasteManager`).
 
 Observed on a real launch of the dist build with real history data:
 

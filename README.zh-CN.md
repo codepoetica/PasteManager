@@ -56,7 +56,7 @@ bash Scripts/package_release.sh
 
 归档产物写入 `dist/` 目录；打包过程不会推送或发布它。
 
-当前构建是 **Universal 双架构（Intel + Apple Silicon）、ad hoc 签名**的应用，未经公证。Apple Silicon slice 已在 CI 中完成编译和链接，但其在真实硬件上的运行行为尚未验证。
+当前构建是 **Universal 双架构（Intel + Apple Silicon）、ad hoc 签名**的应用，未经公证。Apple Silicon slice 已在 M1 真机上验证。
 
 ## 分发与安装
 
