@@ -12,6 +12,8 @@ English | [简体中文](README.zh-CN.md)
 
 ![PasteManager history panel](assets/screenshots/panel-light.png)
 
+![Panel demo: summon, navigate, search](assets/screenshots/demo.gif)
+
 PasteManager records new text, RTF, and image copies; provides literal search and previews; and can paste the selected entry into the previously active application.
 
 ## Install

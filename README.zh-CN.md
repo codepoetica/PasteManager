@@ -14,6 +14,8 @@
 
 ![PasteManager 历史面板](assets/screenshots/panel-light.png)
 
+![面板演示：唤起、导航、搜索](assets/screenshots/demo.gif)
+
 PasteManager 记录新复制的文本、RTF 和图片；提供字面搜索与预览；并可将选中条目粘贴回之前活跃的应用。
 
 ## 安装
