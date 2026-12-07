@@ -1,87 +1,168 @@
 import Foundation
 
-public enum UIStrings {
-    public static let appName = "PasteManager"
-    public static let showHistory = "显示剪贴板历史"
-    public static let pause = "暂停记录"
-    public static let resume = "恢复记录"
-    public static let settings = "设置…"
-    public static let clearHistory = "清空历史…"
-    public static let quit = "退出 PasteManager"
-    public static let aboutMenu = "关于 PasteManager"
-    public static let editMenu = "编辑"
-    public static let cut = "剪切"
-    public static let copyMenu = "拷贝"
-    public static let pasteMenu = "粘贴"
-    public static let selectAll = "全选"
-    public static let pinnedSection = "置顶"
-    public static let todaySection = "今天"
-    public static let earlierSection = "更早"
-    public static let badgeRTF = "RTF"
+/// 本地化 UI 文案的唯一入口。键名与三份 Localizable.strings 对齐，
+/// 由 Scripts/check_strings_parity.sh 守门；调用点零改动。
+enum UIStrings {
+    private static func localized(_ key: String) -> String {
+        NSLocalizedString(key, bundle: .main, comment: "")
+    }
 
-    public static let onboardingTitle = "欢迎使用 PasteManager"
-    public static let onboardingBody = "仅在点击“开始记录”后读取新复制的内容。历史仅保存在本机，不会上传。"
-    public static let startRecording = "开始记录"
-    public static let launchAtLogin = "登录时启动"
-    public static let onboardingPrivacyCardTitle = "隐私承诺"
-    public static let onboardingPrivacyLines = "所有数据只保存在这台 Mac 上；无网络、无账号、无统计；密码管理器内容默认不记录。"
-    public static let onboardingLoginHint = "可选：稍后在设置里开启登录自启动"
+    public static var appName: String { localized("appName") }
 
-    public static let searchPlaceholder = "搜索剪贴板历史"
-    public static let all = "全部"
-    public static let text = "文本"
-    public static let image = "图片"
-    public static let emptyHistory = "暂无历史记录"
-    public static let noSelection = "选择一条记录以预览"
-    public static let unknownSource = "未知"
-    public static let pinned = "已置顶"
-    public static let pin = "置顶"
-    public static let unpin = "取消置顶"
-    public static let delete = "删除"
-    public static let copied = "已复制到系统剪贴板"
-    public static let copyFailed = "复制失败，请重试。"
-    public static let pasteFailed = "内容已复制，但自动粘贴失败。请手动粘贴。"
-    public static let sensitiveIgnored = "已忽略敏感剪贴板内容"
-    public static let oversizedIgnored = "内容超过大小限制，未记录"
-    public static let historyError = "历史记录操作失败，请重试。"
-    public static let settingsSaveFailed = "设置保存失败。"
-    public static let hotKeyFailed = "快捷键注册失败，可能已被其他应用占用。"
-    public static let loginItemFailed = "登录启动设置失败。"
-    public static let missingImage = "图片文件不存在或无法读取"
-    public static let missingImageRow = "图片不可用"
+    public static var showHistory: String { localized("showHistory") }
 
-    public static let clearTitle = "确认清空全部历史？"
-    public static let clearMessage = "此操作会删除包括置顶项在内的全部应用历史，但不会修改当前系统剪贴板。删除不等同于物理安全擦除。"
-    public static let confirmClear = "全部清空"
-    public static let cancel = "取消"
+    public static var pause: String { localized("pause") }
 
-    public static let recordingSection = "通用"
-    public static let recordingStatus = "自动记录新复制的内容"
-    public static let hotKeySection = "快捷键"
-    public static let hotKeyLabel = "唤起快捷键"
-    public static let recordHotKey = "录制新快捷键"
-    public static let recordingHotKey = "请按下组合键，Esc 取消"
-    public static let resetHotKey = "恢复默认"
-    public static let invalidHotKey = "请使用包含 Command、Option 或 Control 的组合键。"
-    public static let retentionSection = "保留策略"
-    public static let retentionDays = "保留天数"
-    public static let retentionCount = "最多未置顶条目"
-    public static let retentionImageBytes = "未置顶图片容量"
-    public static let pinnedUsage = "置顶项不参与自动清理"
-    public static let exclusionSection = "排除应用"
-    public static let exclusionHelp = "按来源应用 Bundle ID 精确匹配；来源识别为辅助保护。"
-    public static let addBundleID = "添加 Bundle ID"
-    public static let add = "添加"
-    public static let permissionSection = "权限"
-    public static let permissionRequired = "需要辅助功能权限"
-    public static let accessibilityGrantedDetail = "自动粘贴已就绪。"
-    public static let accessibilityStep1 = "1. 在系统设置的辅助功能列表中打开 PasteManager"
-    public static let accessibilityStep2 = "2. 开关已开仍显示未授权：完全退出并重新打开本应用"
-    public static let accessibilityStep3 = "3. 仍失败：移除列表中的 PasteManager，再重新添加 /Applications/PasteManager.app"
-    public static let accessibilityGranted = "辅助功能权限已授权"
-    public static let accessibilityDenied = "未授权时仍可记录、搜索和复制"
-    public static let requestAccessibility = "授权自动粘贴"
-    public static let openAccessibility = "打开辅助功能设置"
-    public static let privacySection = "数据与隐私"
-    public static let privacyDetails = "数据仅存于当前用户的 Application Support。无独立数据库加密；建议启用 FileVault。删除为普通文件删除，历史不进入系统备份。"
+    public static var resume: String { localized("resume") }
+
+    public static var settings: String { localized("settings") }
+
+    public static var clearHistory: String { localized("clearHistory") }
+
+    public static var quit: String { localized("quit") }
+
+    public static var aboutMenu: String { localized("aboutMenu") }
+
+    public static var editMenu: String { localized("editMenu") }
+
+    public static var cut: String { localized("cut") }
+
+    public static var copyMenu: String { localized("copyMenu") }
+
+    public static var pasteMenu: String { localized("pasteMenu") }
+
+    public static var selectAll: String { localized("selectAll") }
+
+    public static var pinnedSection: String { localized("pinnedSection") }
+
+    public static var todaySection: String { localized("todaySection") }
+
+    public static var earlierSection: String { localized("earlierSection") }
+
+    public static var badgeRTF: String { localized("badgeRTF") }
+
+    public static var onboardingTitle: String { localized("onboardingTitle") }
+
+    public static var onboardingBody: String { localized("onboardingBody") }
+
+    public static var startRecording: String { localized("startRecording") }
+
+    public static var launchAtLogin: String { localized("launchAtLogin") }
+
+    public static var onboardingPrivacyCardTitle: String { localized("onboardingPrivacyCardTitle") }
+
+    public static var onboardingPrivacyLines: String { localized("onboardingPrivacyLines") }
+
+    public static var onboardingLoginHint: String { localized("onboardingLoginHint") }
+
+    public static var searchPlaceholder: String { localized("searchPlaceholder") }
+
+    public static var all: String { localized("all") }
+
+    public static var text: String { localized("text") }
+
+    public static var image: String { localized("image") }
+
+    public static var emptyHistory: String { localized("emptyHistory") }
+
+    public static var noSelection: String { localized("noSelection") }
+
+    public static var unknownSource: String { localized("unknownSource") }
+
+    public static var pinned: String { localized("pinned") }
+
+    public static var pin: String { localized("pin") }
+
+    public static var unpin: String { localized("unpin") }
+
+    public static var delete: String { localized("delete") }
+
+    public static var copied: String { localized("copied") }
+
+    public static var copyFailed: String { localized("copyFailed") }
+
+    public static var pasteFailed: String { localized("pasteFailed") }
+
+    public static var sensitiveIgnored: String { localized("sensitiveIgnored") }
+
+    public static var oversizedIgnored: String { localized("oversizedIgnored") }
+
+    public static var historyError: String { localized("historyError") }
+
+    public static var settingsSaveFailed: String { localized("settingsSaveFailed") }
+
+    public static var hotKeyFailed: String { localized("hotKeyFailed") }
+
+    public static var loginItemFailed: String { localized("loginItemFailed") }
+
+    public static var missingImage: String { localized("missingImage") }
+
+    public static var missingImageRow: String { localized("missingImageRow") }
+
+    public static var clearTitle: String { localized("clearTitle") }
+
+    public static var clearMessage: String { localized("clearMessage") }
+
+    public static var confirmClear: String { localized("confirmClear") }
+
+    public static var cancel: String { localized("cancel") }
+
+    public static var recordingSection: String { localized("recordingSection") }
+
+    public static var recordingStatus: String { localized("recordingStatus") }
+
+    public static var hotKeySection: String { localized("hotKeySection") }
+
+    public static var hotKeyLabel: String { localized("hotKeyLabel") }
+
+    public static var recordHotKey: String { localized("recordHotKey") }
+
+    public static var recordingHotKey: String { localized("recordingHotKey") }
+
+    public static var resetHotKey: String { localized("resetHotKey") }
+
+    public static var invalidHotKey: String { localized("invalidHotKey") }
+
+    public static var retentionSection: String { localized("retentionSection") }
+
+    public static var retentionDays: String { localized("retentionDays") }
+
+    public static var retentionCount: String { localized("retentionCount") }
+
+    public static var retentionImageBytes: String { localized("retentionImageBytes") }
+
+    public static var pinnedUsage: String { localized("pinnedUsage") }
+
+    public static var exclusionSection: String { localized("exclusionSection") }
+
+    public static var exclusionHelp: String { localized("exclusionHelp") }
+
+    public static var addBundleID: String { localized("addBundleID") }
+
+    public static var add: String { localized("add") }
+
+    public static var permissionSection: String { localized("permissionSection") }
+
+    public static var permissionRequired: String { localized("permissionRequired") }
+
+    public static var accessibilityGrantedDetail: String { localized("accessibilityGrantedDetail") }
+
+    public static var accessibilityStep1: String { localized("accessibilityStep1") }
+
+    public static var accessibilityStep2: String { localized("accessibilityStep2") }
+
+    public static var accessibilityStep3: String { localized("accessibilityStep3") }
+
+    public static var accessibilityGranted: String { localized("accessibilityGranted") }
+
+    public static var accessibilityDenied: String { localized("accessibilityDenied") }
+
+    public static var requestAccessibility: String { localized("requestAccessibility") }
+
+    public static var openAccessibility: String { localized("openAccessibility") }
+
+    public static var privacySection: String { localized("privacySection") }
+
+    public static var privacyDetails: String { localized("privacyDetails") }
+
 }

@@ -12,5 +12,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$ROOT/.build/clt/PasteManager" "$APP/Contents/MacOS/PasteManager"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+for lproj in zh-Hans zh-Hant en; do
+    if [[ -d "$ROOT/Resources/$lproj.lproj" ]]; then
+        cp -R "$ROOT/Resources/$lproj.lproj" "$APP/Contents/Resources/$lproj.lproj"
+    fi
+done
 codesign --force --deep --sign - "$APP"
 printf 'Built %s\n' "$APP"
