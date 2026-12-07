@@ -131,8 +131,11 @@ Process note: the first dist launch this session was found dead ~2 minutes after
 
 ## i18n (zh-Hans / zh-Hant / en) — verification status (2026-12-07)
 
-- UIStrings 的 79 个键重构为 NSLocalizedString 计算属性（调用点零改动）；三份 `Localizable.strings` 各 84 键（79 基础 + 5 格式键），`Scripts/check_strings_parity.sh` 三语键集校验通过并加入 CI。
-- 三语启动实测（`defaults write AppleLanguages` 强制语言 + 截图取证，截图存于计划工作区不入库）：**zh-Hant 全繁体台湾用语 ✓**（搜尋剪貼簿歷史/全部/文字/影像/今天）；**en 全英文 ✓**（Search clipboard history/All/Text/Image/Today/↑↓ Navigate ⏎ Paste…，含 5 处外部字面量的格式键与相对时间跟随 locale）；**zh-Hans 回归逐字一致 ✓**。
-- 活体发现并当场修复：EntryRowView 相对时间 formatter 曾硬编码 zh_CN，现跟随当前 locale。
-- zh-Hant 文案为本工坊按台湾惯例人工改写（非机械简转繁）；owner 抽查待发版前完成——抽查是 v0.3.0 发版门禁的一部分。
-- 残留 NOT VERIFIED：暗色模式下的三语渲染（owner 曾两次收回外观切换测试）；繁體长文案（隐私说明、清除确认）的社群用词反馈。
+- The 79 UIStrings keys were refactored to NSLocalizedString computed properties (zero call-site churn); three `Localizable.strings` files (84 keys each: 79 base + 5 format keys). `Scripts/check_strings_parity.sh` guards key-set parity across the three languages AND between code-referenced keys (`localized("…")` in Sources/) and the strings files, plus per-file duplicate-key detection — mutation-tested (a renamed code key fails the check and names the key). Wired into CI.
+- Three-language launches verified live with per-app language overrides; screenshots captured through the demo-data pipeline (synthetic entries only) and **committed to `assets/screenshots/`** (panel-zh-Hans.png, panel-zh-Hant.png, panel-en.png):
+  - **zh-Hant**: renders fully in Taiwan conventions — 搜尋剪貼簿歷史 / 全部 / 文字 / 影像 / 今天 / 較早. ✓
+  - **en**: renders fully in English — Search clipboard history / All / Text / Image / Today, footer hints ↑↓ Navigate ⏎ Paste ⌘⏎ Copy ⌘P Pin Esc Close, relative timestamps in English. ✓
+  - **zh-Hans regression**: verbatim-identical to the pre-refactor UI (values mechanically migrated; live screenshot compared). ✓
+- Field-verified fixes during this work: the relative-time formatter previously hardcoded zh_CN (now follows the current locale); the cross-desktop summon fix verified live over a fullscreen-video space.
+- Owner zh-Hant spot-check (spec release gate): **requested 2026-12-07, confirmation pending** — the gate record will be completed when the owner confirms.
+- Remaining NOT VERIFIED for i18n: dark-mode rendering of the three languages (owner has declined appearance-switch testing twice; to be observed in natural use).
