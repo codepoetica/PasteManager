@@ -32,6 +32,28 @@ for pair in "zh-Hant:$ZHHANT" "en:$EN"; do
     fi
 done
 
+# 代码引用键完整性：UIStrings 里 localized("…") 引用的每个键必须存在于 zh-Hans，
+# 否则 UI 会静默回退到裸键名。
+CODEKEYS=$(grep -rhoE 'localized\("[A-Za-z0-9]+"\)' "$ROOT/Sources/PasteManager" \
+    | sed -E 's/localized\("([A-Za-z0-9]+)"\)/\1/' | sort -u)
+MISSING=$(comm -23 <(printf '%s\n' "$CODEKEYS") <(printf '%s\n' "$ZHHANS"))
+if [[ -n "$MISSING" ]]; then
+    echo "FAIL: 代码引用了 strings 中不存在的键" >&2
+    printf '%s\n' "$MISSING" >&2
+    FAIL=1
+fi
+
+# 单文件重复键检查（plutil 会静默去重，重复键是维护事故）
+for lang in zh-Hans zh-Hant en; do
+    file="$ROOT/Resources/$lang.lproj/Localizable.strings"
+    DUP=$(grep -oE '^"[^"]+" =' "$file" | sort | uniq -d)
+    if [[ -n "$DUP" ]]; then
+        echo "FAIL: $lang 存在重复键" >&2
+        printf '%s\n' "$DUP" >&2
+        FAIL=1
+    fi
+done
+
 if [[ "$FAIL" == "1" ]]; then
     exit 1
 fi
