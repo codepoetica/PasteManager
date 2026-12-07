@@ -10,7 +10,7 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md)
 
-![PasteManager panel demo](assets/screenshots/demo.gif)
+![PasteManager panel demo (English)](assets/screenshots/demo-en.gif)
 
 PasteManager records new text, RTF, and image copies; provides literal search and previews; and can paste the selected entry into the previously active application.
 

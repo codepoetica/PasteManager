@@ -12,7 +12,7 @@
 
 > 本文件為簡體中文版（canonical）的繁體中文改寫，用詞遵循台灣慣例；如有出入，以英文版為準。
 
-![PasteManager 歷史面板](assets/screenshots/demo.gif)
+![PasteManager 歷史面板](assets/screenshots/demo-zh-Hant.gif)
 
 PasteManager 記錄新複製的文字、RTF 和圖片；提供字面搜尋與預覽；並可將選中條目貼回之前活躍的應用程式。
 

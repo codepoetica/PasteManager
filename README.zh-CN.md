@@ -12,7 +12,7 @@
 
 > 本文档为英文版（canonical）的简体中文翻译，可能滞后于最新改动；如有出入，以英文版为准。
 
-![PasteManager 面板演示](assets/screenshots/demo.gif)
+![PasteManager 面板演示（简体中文界面）](assets/screenshots/demo-zh-Hans.gif)
 
 PasteManager 记录新复制的文本、RTF 和图片；提供字面搜索与预览；并可将选中条目粘贴回之前活跃的应用。
 
