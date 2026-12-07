@@ -71,3 +71,27 @@ Initial personal open-source release, licensed under MIT.
 - Automatic cross-application paste, real styled RTF paste, custom-hotkey UI, menu-driven pause, login launch, and default-scale performance remain NOT VERIFIED as documented in `docs/verification-results.md`.
 - Embedded-NUL text, detailed Accessibility onboarding rationale, and multi-screen active-display selection remain deferred minor issues.
 - No cloud sync, accounts, file history, OCR, AI search, import/export, automatic updates, or application-level database encryption.
+
+## v0.3.0 — 2026-12-07
+
+### Added
+
+- Three-language UI: Simplified Chinese, Traditional Chinese (Taiwan conventions, hand-adapted), and English — following the system language, with per-app language settings supported (macOS 13+).
+- Traditional Chinese README (README.zh-Hant.md) with three-way language links.
+- `Scripts/check_strings_parity.sh`: key-set parity guard across the three languages, wired into CI.
+- Paste-pipeline logging (see v0.2.3 notes) now covers every stage from target capture to synthetic ⌘V.
+
+### Fixed
+
+- The panel now summons onto the active desktop (v0.2.3 regression on non-original desktops).
+- Arrow-key navigation scrolls the history list to keep the selection visible; returning to the top no longer hides the first row under pinned section headers.
+
+### Changed
+
+- UI strings are fully localized, including the entry-size line, retention unit pickers, pinned-usage line, footer hints, and relative timestamps (previously hardcoded Simplified Chinese fragments).
+- `CFBundleDevelopmentRegion` is now `en` (fallback for languages other than the three supported ones).
+- The package version is derived from Info.plist (single source of truth).
+
+### Removed
+
+- The static panel screenshot (assets/screenshots/panel-light.png) — the recorded demo GIF is the showcase image.
