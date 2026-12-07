@@ -30,6 +30,9 @@ jobs:
       - name: Run CLT compatibility suite
         run: bash Scripts/run_tests.sh
 
+      - name: Check strings key parity
+        run: bash Scripts/check_strings_parity.sh
+
       - name: Build Release app
         run: bash Scripts/build_app.sh
 
