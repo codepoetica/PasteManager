@@ -1,4 +1,4 @@
--- 演示数据：用于复现 assets/screenshots/panel-light.png 的截图场景。
+-- 演示数据：用于录制 assets/screenshots/demo.gif 的演示场景。
 -- 警告：仅在演示环境执行！会先清空 entries 表再插入合成数据。
 -- 步骤：完全退出应用 → 备份 history.sqlite3 → 执行本文件 → 启动应用 → ⌘, 截图 → 恢复备份。
 DELETE FROM entries;

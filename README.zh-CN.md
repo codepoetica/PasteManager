@@ -8,13 +8,11 @@
 
 > 本地优先的 macOS 剪贴板历史——**每次发布都带测试对账与 SHA-256**，诚实到每一个 NOT VERIFIED。
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [繁體中文](README.zh-Hant.md)
 
 > 本文档为英文版（canonical）的简体中文翻译，可能滞后于最新改动；如有出入，以英文版为准。
 
-![PasteManager 历史面板](assets/screenshots/panel-light.png)
-
-![面板演示：唤起、导航、搜索](assets/screenshots/demo.gif)
+![PasteManager 面板演示](assets/screenshots/demo.gif)
 
 PasteManager 记录新复制的文本、RTF 和图片；提供字面搜索与预览；并可将选中条目粘贴回之前活跃的应用。
 
@@ -112,7 +110,7 @@ v0.2.2 及之后的发布归档包含 Universal 双架构（Intel + Apple Silico
 ## 架构与验证
 
 - `PasteManagerCore`：模型、校验、设置、SQLite、保留策略、监控状态和粘贴协调。
-- `PasteManager`：AppKit/SwiftUI 适配层、菜单栏、Dock 集成、面板、快捷键、登录项、权限和中文界面。
+- `PasteManager`：AppKit/SwiftUI 适配层、菜单栏、Dock 集成、面板、快捷键、登录项、权限和三语本地化界面（简体中文 / 繁體中文 / English）。
 - `README.zh-CN.md`：本 README 的简体中文翻译版。
 - `docs/paste-manager-spec.md`：已确认的行为和非目标。
 - `docs/superpowers/plans/2026-12-05-paste-manager.md`：实现计划。

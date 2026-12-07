@@ -8,11 +8,9 @@
 
 > A local-first macOS clipboard history where **every release ships with test evidence and a published SHA-256** — honest down to every NOT VERIFIED.
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md)
 
-![PasteManager history panel](assets/screenshots/panel-light.png)
-
-![Panel demo: summon, navigate, search](assets/screenshots/demo.gif)
+![PasteManager panel demo](assets/screenshots/demo.gif)
 
 PasteManager records new text, RTF, and image copies; provides literal search and previews; and can paste the selected entry into the previously active application.
 
@@ -67,7 +65,7 @@ To install a locally verified build, copy `dist/PasteManager.app` to `/Applicati
 ## First launch and permissions
 
 1. Launch the app. It appears in the menu bar and in the Dock.
-2. Read the onboarding privacy notice and click **开始记录**. Existing clipboard content is not imported.
+2. Read the onboarding privacy notice and click **Start Recording** (shown as 开始记录 when the interface language is Chinese). Existing clipboard content is not imported.
 3. Optionally enable login launch in Settings. It is off by default and never overrides paused state.
 4. Automatic paste requires Accessibility permission. Without it, recording, search, preview, copy-only, and deletion still work. Use the settings buttons to request permission or open System Settings.
 
@@ -84,7 +82,7 @@ To install a locally verified build, copy `dist/PasteManager.app` to `/Applicati
 - Pause/resume, settings, clear history, and quit are available from the menu bar and the Dock menu.
 - `Command + Q`: quit, from the app menu.
 
-Closing the panel or Settings does not quit recording. Use **退出 PasteManager** to quit.
+Closing the panel or Settings does not quit recording. Use **Quit PasteManager** (退出 PasteManager in the Chinese UI) to quit.
 
 ## Data, retention, and privacy
 
@@ -110,7 +108,7 @@ When one pasteboard item contains both actual image bytes and text, PasteManager
 ## Architecture and verification
 
 - `PasteManagerCore`: models, validation, settings, SQLite, retention, monitor state, and paste coordination.
-- `PasteManager`: AppKit/SwiftUI adapters, menu bar, Dock integration, panel, hotkey, login item, permissions, and Chinese UI.
+- `PasteManager`: AppKit/SwiftUI adapters, menu bar, Dock integration, panel, hotkey, login item, permissions, and localized UI (简体中文 / 繁體中文 / English).
 - `README.zh-CN.md`: Simplified Chinese translation of this README (may lag behind the English version).
 - `docs/paste-manager-spec.md`: confirmed behavior and non-goals.
 - `docs/superpowers/plans/2026-12-05-paste-manager.md`: implementation plan.
