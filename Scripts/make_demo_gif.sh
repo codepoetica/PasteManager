@@ -111,13 +111,13 @@ if not frames:
     if os.path.exists(err):
         print(open(err).read())
     raise SystemExit("未捕获到任何帧，详见 /tmp/pm_capture_errors.log")
-target_width = 620
+target_width = 480
 images = []
 for path in frames:
     im = Image.open(path).convert("RGB")
     ratio = target_width / im.width
     im = im.resize((target_width, int(im.height * ratio)), Image.LANCZOS)
-    images.append(im)
+    images.append(im.quantize(colors=96, method=Image.MEDIANCUT))
 out = os.path.join(os.environ["ROOT"], "assets/screenshots", f"demo-{lang}.gif")
 images[0].save(out, save_all=True, append_images=images[1:], duration=400, loop=0, optimize=True)
 print("完成：%s（%d 帧）" % (out, len(images)))
