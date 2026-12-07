@@ -165,4 +165,24 @@ enum UIStrings {
 
     public static var privacyDetails: String { localized("privacyDetails") }
 
+    // MARK: 格式化文案（带位置参数）
+
+    public static func entrySize(width: String, height: String, bytes: String) -> String {
+        String(format: localized("entrySizeFormat"), width, height, bytes)
+    }
+
+    public static func retentionDaysLabel(_ days: Int) -> String {
+        String(format: localized("retentionDaysUnit"), "\(days)")
+    }
+
+    public static func retentionCountLabel(_ count: Int) -> String {
+        String(format: localized("retentionCountUnit"), "\(count)")
+    }
+
+    public static func pinnedUsageLabel(entries: String, bytes: String) -> String {
+        String(format: localized("pinnedUsageFormat"), entries, bytes)
+    }
+
+    public static var footerHints: String { localized("footerHints") }
+
 }

@@ -101,7 +101,7 @@ struct HistoryPanelView: View {
 
     private var footer: some View {
         HStack {
-            Text("↑↓ 选择  ⏎ 粘贴  ⌘⏎ 复制  ⌘P 置顶  Esc 关闭")
+            Text(UIStrings.footerHints)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()

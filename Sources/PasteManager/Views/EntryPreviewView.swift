@@ -47,7 +47,11 @@ struct EntryPreviewView: View {
                             }
                         }
                         Spacer()
-                        Text("尺寸：\(entry.imageWidth ?? 0) × \(entry.imageHeight ?? 0) · \(ByteCountFormatter.string(fromByteCount: entry.imageByteSize, countStyle: .file))")
+                        Text(UIStrings.entrySize(
+                        width: "\(entry.imageWidth ?? 0)",
+                        height: "\(entry.imageHeight ?? 0)",
+                        bytes: ByteCountFormatter.string(fromByteCount: entry.imageByteSize, countStyle: .file)
+                    ))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

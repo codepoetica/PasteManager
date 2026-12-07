@@ -79,3 +79,9 @@
 "openAccessibility" = "打開輔助使用設定";
 "privacySection" = "資料與隱私";
 "privacyDetails" = "資料僅存於目前使用者的 Application Support。無獨立資料庫加密；建議啟用 FileVault。刪除為一般檔案刪除，歷史不進入系統備份。";
+
+"entrySizeFormat" = "尺寸：%1$@ × %2$@ · %3$@";
+"retentionDaysUnit" = "%@ 天";
+"retentionCountUnit" = "%@ 筆";
+"pinnedUsageFormat" = "釘選項目不參與自動清理：%1$@ 筆，%2$@";
+"footerHints" = "↑↓ 選擇  ⏎ 貼上  ⌘⏎ 拷貝  ⌘P 釘選  Esc 關閉";

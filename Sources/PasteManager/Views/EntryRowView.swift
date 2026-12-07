@@ -10,7 +10,7 @@ struct EntryRowView: View {
 
     private static let dateFormatter: RelativeDateTimeFormatter = {
         let formatter = RelativeDateTimeFormatter()
-        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.locale = .current
         formatter.unitsStyle = .short
         return formatter
     }()

@@ -159,7 +159,7 @@ struct SettingsView: View {
                                 set: { appState.updateRetention(ageDays: $0, maximumEntries: appState.settings.retention.maximumEntries, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
                             )
                         ) {
-                            ForEach(RetentionSettings.ageChoices, id: \.self) { Text("\($0) 天").tag($0) }
+                            ForEach(RetentionSettings.ageChoices, id: \.self) { Text(UIStrings.retentionDaysLabel($0)).tag($0) }
                         }
                     }
                     row {
@@ -170,7 +170,7 @@ struct SettingsView: View {
                                 set: { appState.updateRetention(ageDays: appState.settings.retention.ageDays, maximumEntries: $0, maximumImageBytes: appState.settings.retention.maximumImageBytes) }
                             )
                         ) {
-                            ForEach(RetentionSettings.entryCountChoices, id: \.self) { Text("\($0) 条").tag($0) }
+                            ForEach(RetentionSettings.entryCountChoices, id: \.self) { Text(UIStrings.retentionCountLabel($0)).tag($0) }
                         }
                     }
                     row {
@@ -187,9 +187,12 @@ struct SettingsView: View {
                         }
                     }
                     row {
-                        Text("\(UIStrings.pinnedUsage)：\(appState.summary.pinnedCount) 条，\(ByteCountFormatter.string(fromByteCount: appState.summary.pinnedImageBytes, countStyle: .file))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text(UIStrings.pinnedUsageLabel(
+                            entries: "\(appState.summary.pinnedCount)",
+                            bytes: ByteCountFormatter.string(fromByteCount: appState.summary.pinnedImageBytes, countStyle: .file)
+                        ))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                         Spacer()
                     }
                 }

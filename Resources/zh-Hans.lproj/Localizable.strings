@@ -79,3 +79,9 @@
 "openAccessibility" = "打开辅助功能设置";
 "privacySection" = "数据与隐私";
 "privacyDetails" = "数据仅存于当前用户的 Application Support。无独立数据库加密；建议启用 FileVault。删除为普通文件删除，历史不进入系统备份。";
+
+"entrySizeFormat" = "尺寸：%1$@ × %2$@ · %3$@";
+"retentionDaysUnit" = "%@ 天";
+"retentionCountUnit" = "%@ 条";
+"pinnedUsageFormat" = "置顶项不参与自动清理：%1$@ 条，%2$@";
+"footerHints" = "↑↓ 选择  ⏎ 粘贴  ⌘⏎ 复制  ⌘P 置顶  Esc 关闭";

@@ -79,3 +79,9 @@
 "openAccessibility" = "Open Accessibility Settings";
 "privacySection" = "Data & Privacy";
 "privacyDetails" = "Data is stored only in the current user's Application Support. No independent database encryption; FileVault is recommended. Deletion is ordinary file deletion, and history is excluded from system backups.";
+
+"entrySizeFormat" = "Size: %1$@ × %2$@ · %3$@";
+"retentionDaysUnit" = "%@ days";
+"retentionCountUnit" = "%@ entries";
+"pinnedUsageFormat" = "Pinned: %1$@ entries, %2$@";
+"footerHints" = "↑↓ Navigate  ⏎ Paste  ⌘⏎ Copy  ⌘P Pin  Esc Close";
