@@ -128,3 +128,11 @@ Still NOT VERIFIED (manual checklist):
 Process note (2026-12-06, summon investigation): a report of "panel hides but the same keypress cannot summon it" was traced to pressing ⌘. (period) — the registered global hotkey is the user-configured ⌘, (comma), which was verified reliable across 20+ instrumented toggles (Carbon event dispatch, toggle decision, and panel show/hide all correct on both `open`-launched and direct-launched builds). ⌘. is not a registered shortcut. Separately, a real defect was found and fixed: the panel could stay pinned to the space it first appeared on, so the hotkey never summoned it on other desktops — and an ordered-in window living on a non-current space also explains the intermittent "ghost state" (isVisible=true but not rendered). The fix orderOut()s before ordering front and materializes with `.moveToActiveSpace`; verified by switching to a fullscreen-video desktop and summoning the panel over it.
 
 Process note: the first dist launch this session was found dead ~2 minutes after launch with no crash report and no log trace; a relaunch survived the full smoke sequence (hotkey, Esc, Cmd+Q). Cause unknown — flagged as a one-off observation, not verified as a defect.
+
+## i18n (zh-Hans / zh-Hant / en) — verification status (2026-12-07)
+
+- UIStrings 的 79 个键重构为 NSLocalizedString 计算属性（调用点零改动）；三份 `Localizable.strings` 各 84 键（79 基础 + 5 格式键），`Scripts/check_strings_parity.sh` 三语键集校验通过并加入 CI。
+- 三语启动实测（`defaults write AppleLanguages` 强制语言 + 截图取证，截图存于计划工作区不入库）：**zh-Hant 全繁体台湾用语 ✓**（搜尋剪貼簿歷史/全部/文字/影像/今天）；**en 全英文 ✓**（Search clipboard history/All/Text/Image/Today/↑↓ Navigate ⏎ Paste…，含 5 处外部字面量的格式键与相对时间跟随 locale）；**zh-Hans 回归逐字一致 ✓**。
+- 活体发现并当场修复：EntryRowView 相对时间 formatter 曾硬编码 zh_CN，现跟随当前 locale。
+- zh-Hant 文案为本工坊按台湾惯例人工改写（非机械简转繁）；owner 抽查待发版前完成——抽查是 v0.3.0 发版门禁的一部分。
+- 残留 NOT VERIFIED：暗色模式下的三语渲染（owner 曾两次收回外观切换测试）；繁體长文案（隐私说明、清除确认）的社群用词反馈。
